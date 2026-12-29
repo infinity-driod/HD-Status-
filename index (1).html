@@ -1,0 +1,2141 @@
+<!doctype html>
+<!-- Snipr V19 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161A">
+<title>Snipr</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#14161A;--s1:#1C1F25;--s2:#252932;--line:#2E333D;--text:#F2F4F7;--muted:#98A2B3;--accent:#2EE6A6;--coral:#FF6B5E;--err:#FF6B5E;color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 'Plus Jakarta Sans',Inter,system-ui,sans-serif;padding:14px 16px calc(210px + env(safe-area-inset-bottom))}
+main{max-width:460px;margin:0 auto}
+p{color:var(--muted);margin:0 0 12px}
+small{font-size:.8rem;font-weight:400;color:var(--muted)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.top{display:flex;align-items:center;gap:12px;padding:6px 0 4px}
+.top svg.logo{width:42px;height:42px;flex:none}
+h1{font-size:1.35rem;font-weight:800;margin:0;line-height:1.1}
+.tagline{margin:2px 0 0;font-size:.9rem}
+.lock{display:flex;align-items:center;gap:6px;margin:6px 0 0;color:var(--accent);font-size:.8rem;font-weight:700}.lock .ic{width:16px;height:16px}
+.tabs{display:flex;gap:4px;margin-top:14px;padding:4px;border-radius:16px;background:var(--s1);border:1px solid var(--line)}
+.tab{flex:1;margin:0;background:transparent;color:var(--muted);box-shadow:none}
+.tab.on{background:var(--s2);color:var(--text)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+input,select,button,.go{display:block;width:100%;min-height:50px;font:inherit;border-radius:14px;padding:11px 14px;margin-top:10px;border:1px solid var(--line);background:var(--s2);color:var(--text)}
+select option{color:#000}
+button,.go{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);border:0;color:#07231A;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+button.sec{background:var(--s2);color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.45}
+button:active,.go:active,.dlb:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:stretch}
+.row input{flex:1;min-width:0;margin-top:0}
+.row button{width:auto;margin-top:0;padding:11px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none}
+.chip{width:auto;min-height:38px;margin:0;padding:6px 14px;border-radius:99px;background:transparent;color:var(--muted);border:1px solid var(--line);font-size:.84rem;white-space:nowrap}
+.chip.on{background:var(--accent);color:#07231A;border-color:var(--accent)}
+.chip.on[data-p=tiktok]{background:var(--coral);border-color:var(--coral);color:#2A0C09}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 14px;border:2px dashed var(--accent);border-radius:18px;text-align:center;cursor:pointer;background:rgba(46,230,166,.05)}
+.drop .ic{width:34px;height:34px;color:var(--accent)}
+.drop b{font-size:1.05rem;word-break:break-all}
+.vh{position:absolute;width:1px;height:1px;opacity:0;margin:0;min-height:0;padding:0;overflow:hidden}
+#linkcard.wipe{animation:flash .9s ease-out}
+@keyframes flash{0%{box-shadow:inset 0 0 0 2px var(--coral)}60%{box-shadow:inset 0 0 0 2px var(--accent)}100%{box-shadow:none}}
+#ttmsg{margin-top:10px;font-size:.9rem;white-space:pre-line}
+.err{color:var(--err)}
+progress,#bar,#dlbar{display:none}
+.part{margin-top:12px;background:var(--s2);border-radius:16px;padding:12px}
+#items .part:first-child{margin-top:0}
+.part p{margin:8px 0 0;font-size:.85rem}
+video{width:100%;max-height:340px;border-radius:12px;background:#000}
+#items img{width:100%;max-height:340px;object-fit:contain;border-radius:12px;background:#000}
+.lhead{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0 10px}
+.lhead b{font-size:1.05rem}
+.lrow{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:var(--s2);margin-top:8px}
+.thumb{position:relative;flex:none;width:64px;height:64px;min-height:0;margin:0;padding:0;border-radius:12px;overflow:hidden;background:#000}
+.thumb video{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0;pointer-events:none}
+.thumb .ic{position:absolute;inset:0;margin:auto;color:#fff;fill:#fff;stroke:#fff;width:22px;height:22px}
+.meta{flex:1;min-width:0}.meta b{display:block;font-size:.95rem}
+.dlb{flex:none;width:46px;height:46px;border-radius:14px;background:var(--accent);color:#07231A;display:grid;place-items:center}
+.lbar{margin-top:12px}
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(10,11,13,.97);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px;max-width:460px;margin:0 auto}
+#viewer video{max-height:68vh}
+.upd{background:var(--accent);color:#07231A;border-radius:14px;padding:10px 14px;margin-top:12px;font-weight:700}
+.upd button{background:#07231A;color:#fff}
+.check{display:flex;gap:10px;align-items:center;margin-top:12px}
+.check input{width:auto;min-height:0;margin:0;accent-color:var(--accent)}
+input[type=range]{padding:0;border:0;min-height:32px;background:transparent;accent-color:var(--accent)}
+#custom label,#enhpanel label:not(.check){display:block;margin-top:10px;color:var(--muted)}
+#custom b{color:var(--text)}
+#est,#enhnote,#note{margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.dim{opacity:.5}
+.cap{font-size:.88rem;margin:0 0 12px}
+.seg{display:flex;gap:8px;margin:0 0 10px}
+.segb{flex:1;min-height:42px;margin:0;padding:6px 12px;border-radius:99px;background:transparent;color:var(--muted);border:1px solid var(--line);font-size:.9rem}
+.segb.on{background:var(--accent);color:#07231A;border-color:var(--accent)}
+details{margin-top:12px;color:var(--muted)}
+summary{cursor:pointer;font-size:.92rem;font-weight:600}
+details p{font-size:.85rem;margin:8px 0 0}
+#settings>summary{color:var(--text);font-size:1rem;margin:0}
+.or{text-align:center;font-size:.8rem;margin:18px 0 0}
+.hero{font-size:2.3rem;font-weight:800;line-height:1.1;margin:0 0 12px;color:var(--text)}
+.hero i{color:var(--muted);font-style:normal;font-weight:500;font-size:1.3rem}
+.hero b{color:var(--accent)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.strip div{background:var(--s2);border-radius:14px;padding:10px 4px;text-align:center}
+.strip b{display:block;font-size:1rem;font-weight:800}
+.strip span{font-size:.7rem;color:var(--muted)}
+#cmpwrap{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/12;--p:50%}
+#cmp video{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
+#cmp video:first-child{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+#cmpwrap .ln{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--accent);pointer-events:none}
+#cmpwrap .lb{position:absolute;top:10px;padding:3px 10px;border-radius:99px;background:rgba(20,22,26,.85);font-size:.75rem;font-weight:700;pointer-events:none}
+#cmpwrap input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#cmpwrap.solo .ln,#cmpwrap.solo input,#cmpwrap.solo .lb+.lb{display:none}
+#cmpwrap.solo #cmp video:first-child{clip-path:none}
+#dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+#dock>div{max-width:460px;margin:0 auto}
+#msg{font-weight:600;font-size:.92rem;min-height:1.3em;max-height:3.9em;overflow:hidden;white-space:pre-line}
+#prow{display:flex;align-items:center;gap:12px;margin-top:8px}
+#ringbox{position:relative;width:48px;height:48px;flex:none}
+#ringbox svg{width:48px;height:48px}
+#ringbox circle{fill:none;stroke-width:5}
+#ringbox .bg{stroke:var(--s2)}
+#rp{stroke:var(--accent);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;stroke-dasharray:125.7;stroke-dashoffset:125.7}
+#ringbox path{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;opacity:0}
+#pct{position:absolute;inset:0;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+#ringbox.done #rp{stroke-dashoffset:0}
+#ringbox.done path{opacity:1;animation:tick .45s .1s ease-out forwards}
+#ringbox.done #pct{display:none}
+@keyframes tick{to{stroke-dashoffset:0}}
+.pb{flex:1;display:flex;align-items:center;gap:10px}
+.track{flex:1;height:10px;border-radius:99px;background:var(--s2);overflow:hidden}
+#pfill{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .15s linear}
+#ppct{font-weight:800;font-size:.9rem;min-width:3ch;text-align:right}
+#dock button{min-height:56px;font-size:1.02rem;margin-top:10px}
+.tab{font-size:.8rem;padding:10px 6px;gap:5px;line-height:1.15}
+.tab .ic{width:17px;height:17px}
+.songcard{margin-top:12px}
+.sc-top{display:flex;gap:12px;align-items:center}
+.cover{flex:none;width:64px;height:64px;border-radius:12px;background:var(--s1) center/cover;display:grid;place-items:center;color:var(--accent)}
+.cover .ic{width:28px;height:28px}
+.sc-meta{flex:1;min-width:0}.sc-meta b{display:block;font-size:1.02rem;word-break:break-word}
+.sc-how{font-size:.78rem;color:var(--accent);margin-top:2px}
+.sc-note{font-size:.85rem;margin:10px 0 0}
+.sc-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sc-act>*{margin-top:0}
+.sc-act.one{grid-template-columns:1fr}
+.go.alt{background:var(--s2);color:var(--text);border:1px solid var(--line)}
+.sc-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sc-links a{flex:1;min-width:110px;min-height:42px;margin:0;font-size:.82rem;padding:8px 10px}
+.songcard audio{width:100%;margin-top:10px}
+.drop.sm{padding:16px 14px;margin-top:10px}
+#smsg{margin-top:10px;font-size:.9rem;white-space:pre-line}
+.autorow{margin-top:10px}
+body:not(.dev) #dbg,body:not(.dev) #sset{display:none!important}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:90;background:var(--accent);color:#07231A;font-weight:800;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-paste" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs></svg>
+<div id="toast" role="status"></div>
+<main>
+  <div class="top">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 0H28L48 20V34Q48 48 34 48H14Q0 48 0 34V14Q0 0 14 0Z" fill="#2EE6A6"/><path d="M32 0H34Q48 0 48 14V16Z" fill="#2EE6A6" fill-opacity=".4"/><path d="M19 15L35 24L19 33Z" fill="#14161A"/></svg>
+    <div><h1>Snipr <small id="ver"></small></h1><p class="tagline" id="tagline">Paste a link. Get it clean. Find the song.</p></div>
+  </div>
+  <div class="lock"><svg class="ic"><use href="#i-lock"/></svg>Your files never leave your phone</div>
+  <div id="upd" class="upd" role="status" hidden><span id="upd-text"></span><button id="upd-btn">Update now</button></div>
+  <button id="install" class="sec" hidden>Install app (works offline)</button>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab on" data-t="clean"><svg class="ic"><use href="#i-paste"/></svg>Clean a link</button>
+    <button type="button" class="tab" data-t="song"><svg class="ic"><use href="#i-music"/></svg>Find song</button>
+    <button type="button" class="tab" data-t="compress"><svg class="ic"><use href="#i-upload"/></svg>Status compressor</button>
+  </div>
+  <div class="chips" id="chips" aria-label="Platform detected">
+    <button type="button" class="chip" data-p="tiktok">TikTok</button>
+    <button type="button" class="chip" data-p="instagram">Instagram</button>
+    <button type="button" class="chip" data-p="facebook">Facebook</button>
+    <button type="button" class="chip" data-p="youtube">YouTube</button>
+    <button type="button" class="chip" data-p="whatsapp">WhatsApp Status</button>
+  </div>
+
+  <div id="mClean">
+  <section class="card" id="pl">
+    <div id="linkcard" class="row">
+      <input id="tt" type="url" inputmode="url" placeholder="Paste a link" aria-label="Link to a video or photo post">
+      <button id="paste" class="sec" type="button">Paste</button>
+    </div>
+    <label class="check autorow"><input id="autosong" type="checkbox" checked> Also find the song</label>
+    <p class="cap" style="margin:6px 0 0"><small>Recognising a song sends a short sample (about 20 seconds) of its sound to a recognition service.</small></p>
+    <details id="srv">
+      <summary>Download server (advanced)</summary>
+      <p>TikTok works out of the box. Instagram, Facebook, YouTube and the rest go through a Cobalt server. Paste the address of one you can use. Add an API key only if that server asks for one.</p>
+      <input id="srvurl" type="url" inputmode="url" placeholder="https://your-cobalt-server.example/" aria-label="Cobalt server address" autocomplete="off">
+      <input id="srvkey" type="password" placeholder="API key (optional)" aria-label="API key" autocomplete="off">
+    </details>
+    <div id="ttmsg" role="status"></div>
+    <progress id="dlbar" max="1" value="0" hidden></progress>
+    <div id="ready" hidden>
+      <div id="items"></div>
+      <div id="tools"></div>
+      <div id="songbox"></div>
+      <details id="dbg" hidden>
+        <summary>Technical details (for troubleshooting)</summary>
+        <pre id="dbgtxt" style="white-space:pre-wrap;word-break:break-all;font-size:.7rem;max-height:200px;overflow:auto"></pre>
+        <button id="dbgcopy" class="sec" type="button">Copy details</button>
+      </details>
+    </div>
+  </section>
+
+  </div>
+
+  <div id="mSong" hidden>
+  <section class="card" id="ps">
+    <p class="cap">Paste a link, or pick a video or audio file. Snipr finds the song name, and gives you the sound as an MP3 and the video as an MP4 when it can. Recognising a song sends a short sample (about 20 seconds) of its sound to a recognition service.</p>
+    <div class="row">
+      <input id="st" type="url" inputmode="url" placeholder="Paste a link" aria-label="Link to a video or song" autocomplete="off">
+      <button id="spaste" class="sec" type="button">Paste</button>
+    </div>
+    <label class="drop sm" for="sfile"><svg class="ic"><use href="#i-music"/></svg><b id="sname">Or pick a video or audio file</b><small>from your phone</small></label>
+    <input id="sfile" class="vh" type="file" accept="video/*,audio/*" aria-label="Video or audio file">
+    <div id="smsg" role="status"></div>
+    <div id="sOut"></div>
+  </section>
+  </div>
+
+  <details class="card" id="sset">
+    <summary>Song recognition (advanced)</summary>
+    <p>A song's name is read from the post's own sound label when there is one (TikTok). To recognise a song by listening, the app uses the song relay set in config.json (for everyone). Here you can paste a relay address to test one, or an AudD token to use on this phone only when no relay is set.</p>
+    <input id="audd" type="password" placeholder="AudD API token (optional)" aria-label="AudD API token" autocomplete="off">
+    <input id="relay" type="url" inputmode="url" placeholder="Song relay address (optional, overrides config.json)" aria-label="Song relay address" autocomplete="off">
+  </details>
+
+  <div id="mCompress" hidden>
+  <section class="card" id="pf">
+    <p class="cap">Pick a video. Snipr looks at it and picks the best settings by itself. Long videos are cut into 30-second parts.</p>
+    <label class="drop" for="file"><svg class="ic"><use href="#i-upload"/></svg><b id="dropname">Drop a video</b><small>or tap to choose one from your phone</small></label>
+    <input id="file" class="vh" type="file" accept="video/*" aria-label="Video">
+  </section>
+
+  <details class="card" id="settings" hidden>
+    <summary>Quality and options</summary>
+    <select id="q" aria-label="Quality">
+      <option value="1920:18:auto15">Best quality (recommended)</option>
+      <option value="1280:21:auto10">Balanced</option>
+      <option value="960:27:1200">Smaller file</option>
+      <option value="custom">Custom...</option>
+    </select>
+    <div id="custom" hidden>
+      <label for="kbps">Video bitrate: <b id="kbpsv"></b></label>
+      <input id="kbps" type="range" min="500" max="8000" step="100" value="3000">
+      <label for="res">Largest side of the picture</label>
+      <select id="res">
+        <option value="960">960 px</option>
+        <option value="1280" selected>1280 px (720p)</option>
+        <option value="1920">1920 px (1080p)</option>
+      </select>
+      <p id="est"></p>
+    </div>
+    <label class="check"><input id="split" type="checkbox" checked> Split into 30-second parts</label>
+    <label class="check"><input id="sharp" type="checkbox" checked> Sharpen (recommended, makes soft videos crisper)</label>
+    <label class="check" id="fastrow"><input id="fast" type="checkbox" checked> Fast mode (uses your phone's video chip)</label>
+    <label class="check"><input id="enh" type="checkbox"> Enhance (sharper, cleaner, richer color)</label>
+    <div id="enhpanel" hidden>
+      <label for="enhlvl">Strength</label>
+      <select id="enhlvl">
+        <option value="light">Light (recommended)</option>
+        <option value="medium">Medium</option>
+        <option value="strong">Strong</option>
+      </select>
+      <label class="check"><input id="up" type="checkbox"> Upscale small videos to the chosen size</label>
+      <p id="enhnote">Enhance runs in standard mode, so it is slower than Fast mode and limited to files under about 300 MB. It cannot add real detail, it only makes what is there look a little crisper and cleaner. Keep it Light unless you have tested it on your own status.</p>
+    </div>
+  </details>
+  <div id="note" role="status"></div>
+
+  <section class="card" id="stats" hidden>
+    <p class="hero" id="hero"></p>
+    <div class="strip">
+      <div><b id="s-old"></b><span>Original</span></div>
+      <div><b id="s-new"></b><span>New</span></div>
+      <div><b id="s-pct"></b><span>Saved</span></div>
+      <div><b id="s-res"></b><span>Size</span></div>
+    </div>
+    <div id="cmpwrap">
+      <div id="cmp"></div>
+      <span class="lb" style="left:10px">Before</span><span class="lb" style="right:10px">After</span>
+      <div class="ln"></div>
+      <input id="sl" type="range" min="0" max="100" value="50" aria-label="Before and after slider">
+    </div>
+  </section>
+  <div id="out"></div>
+  </div>
+  <p class="or">Use it on your own videos, or with the creator's OK.</p>
+</main>
+
+<div id="viewer" hidden>
+  <video id="vv" controls playsinline loop></video>
+  <a id="vdl" class="go"><svg class="ic"><use href="#i-download"/></svg>Download</a>
+  <button id="vclose" class="sec" type="button"><svg class="ic"><use href="#i-x"/></svg>Close</button>
+</div>
+
+<div id="dock"><div>
+  <div id="msg" role="status"></div>
+  <div id="prow" hidden>
+    <div id="ringbox"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="bg" cx="24" cy="24" r="20"/><circle id="rp" cx="24" cy="24" r="20"/><path d="M14 25l7 7 13-14"/></svg><span id="pct">0%</span></div>
+    <div class="pb"><div class="track"><i id="pfill"></i></div><span id="ppct">0%</span></div>
+  </div>
+  <progress id="bar" max="1" value="0" hidden></progress>
+  <button id="ttgo"><svg class="ic"><use href="#i-cut"/></svg>Get it clean</button>
+  <button id="sgo" hidden><svg class="ic"><use href="#i-music"/></svg>Find the song</button>
+  <button id="go" hidden><svg class="ic"><use href="#i-cut"/></svg>Clean &amp; Compress</button>
+  <button id="cancel" class="sec" hidden>Cancel</button>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js" crossorigin="anonymous"></script>
+<script>
+const $ = id => document.getElementById(id);
+const say = (t, err) => { $('msg').textContent = t; $('msg').className = err ? 'err' : ''; };
+const CDN = 'https://cdn.jsdelivr.net/npm/';
+const MEDIABUNNY = CDN + 'mediabunny@1.61.3/dist/bundles/mediabunny.min.mjs';
+const FAST_MAX_MB = 2048;   // fast mode reads the file in slices, so big files are fine
+const SLOW_MAX_MB = 300;    // the standard converter holds the whole file in memory
+const STALL_MS = 60000;     // fast mode gives up if the encoder shows no progress for this long
+const APP_VERSION = 19;
+$('ver').textContent = 'V' + APP_VERSION;
+// Developer mode: tap the version label 5 times. It shows the troubleshooting details, the song recognition token
+// and the manual compressor settings. Regular users never see them. Tap 5 times again to turn it off.
+const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); };
+function setDev(on, announce) {
+  document.body.classList.toggle('dev', on);
+  $('settings').hidden = !on;
+  try { localStorage.setItem('sc_dev', on ? '1' : '0'); } catch {}
+  if (announce) toast(on ? 'Developer mode on' : 'Developer mode off');
+}
+{ let taps = 0, t0 = 0;
+  $('ver').onclick = () => { const n = Date.now(); taps = n - t0 < 1500 ? taps + 1 : 1; t0 = n; if (taps >= 5) { taps = 0; setDev(!document.body.classList.contains('dev'), true); } };
+  let on = false; try { on = localStorage.getItem('sc_dev') === '1'; } catch {}
+  setDev(on, false); }
+
+// ---------- Offline install (service worker) and update check ----------
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+let installEvent;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('install').hidden = false; });
+addEventListener('appinstalled', () => { $('install').hidden = true; installEvent = null; });
+$('install').onclick = () => { $('install').hidden = true; installEvent?.prompt(); installEvent = null; };
+
+// Compares this page's version with version.json on the server.
+async function checkUpdate() {
+  try {
+    const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json();
+    if (Number(j.version) > APP_VERSION) {
+      $('upd-text').textContent = `Update available: V${j.version}.${j.notes ? ' ' + j.notes : ''}`;
+      $('upd-btn').onclick = async () => {
+        try { await (await navigator.serviceWorker?.getRegistration())?.update(); } catch {}
+        location.reload();
+      };
+      $('upd').hidden = false;
+    }
+  } catch {}
+}
+checkUpdate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+
+// ---------- Remembered settings ----------
+const fastAvailable = typeof VideoEncoder === 'function' && typeof VideoDecoder === 'function';
+const loadPrefs = () => ({}); // settings are automatic now, so nothing old is restored
+const savePrefs = () => {
+  try {
+    localStorage.setItem('sc_prefs', JSON.stringify({
+      q: $('q').value, split: $('split').checked, fast: $('fast').checked, kbps: $('kbps').value, res: $('res').value, sharp: $('sharp').checked,
+      enh: $('enh').checked, enhlvl: $('enhlvl').value, up: $('up').checked,
+    }));
+  } catch {}
+};
+
+// Custom quality: [largest side, CRF, bitrate in kbps]. In the standard converter the bitrate is a ceiling
+// on top of CRF 21, so a simple clip can come out smaller than the estimate. Fast mode aims at the bitrate.
+const quality = () => $('q').value === 'custom' ? [$('res').value, '21', $('kbps').value] : $('q').value.split(':');
+// Enhance only works in the standard converter, so it takes Fast mode out of the picture while it is on.
+function updateEnh() {
+  const on = $('enh').checked;
+  $('enhpanel').hidden = !on;
+  $('fast').disabled = on;
+  $('fastrow').classList.toggle('dim', on);
+}
+function updateCustom() {
+  $('custom').hidden = $('q').value !== 'custom';
+  const k = Number($('kbps').value);
+  $('kbpsv').textContent = (k / 1000).toFixed(1) + ' Mbps';
+  const mb = (k + 128) * 1000 / 8 * 30 / 1048576; // video plus about 128 kbps of audio
+  $('est').textContent = `About ${mb.toFixed(1)} MB per 30-second part. A commonly quoted WhatsApp cap is about 16 MB, but it is not official, so test on your own status.`;
+}
+(() => {
+  const p = loadPrefs();
+  if (p.q && [...$('q').options].some(o => o.value === p.q)) $('q').value = p.q;
+  if (typeof p.split === 'boolean') $('split').checked = p.split;
+  if (typeof p.fast === 'boolean') $('fast').checked = p.fast;
+  if (typeof p.enh === 'boolean') $('enh').checked = p.enh;
+  if (typeof p.sharp === 'boolean') $('sharp').checked = p.sharp;
+  if (p.enhlvl && [...$('enhlvl').options].some(o => o.value === p.enhlvl)) $('enhlvl').value = p.enhlvl;
+  if (typeof p.up === 'boolean') $('up').checked = p.up;
+  if (p.kbps >= 500 && p.kbps <= 8000) $('kbps').value = p.kbps;
+  if (p.res && [...$('res').options].some(o => o.value === p.res)) $('res').value = p.res;
+  if (!fastAvailable) $('fastrow').hidden = true;
+  ['q', 'split', 'fast', 'kbps', 'res', 'enh', 'enhlvl', 'up', 'sharp'].forEach(id => $(id).addEventListener('change', savePrefs));
+  $('enh').addEventListener('change', updateEnh);
+  ['q', 'kbps'].forEach(id => $(id).addEventListener('input', updateCustom));
+  $('q').addEventListener('change', updateCustom);
+  updateCustom();
+  updateEnh();
+})();
+
+// ---------- Standard converter (ffmpeg in WebAssembly, works on any phone, slower) ----------
+// The worker and core must be same-origin, so fetch them and serve them as blob URLs.
+// A custom worker runs as a module, so it needs the ESM build of the core.
+// The blob URLs are created once and reused, so reloading the converter is cheap.
+const blobURL = async (u, type) => {
+  const r = await fetch(u);
+  if (!r.ok) throw new Error('download failed');
+  return URL.createObjectURL(new Blob([await r.arrayBuffer()], { type }));
+};
+let libURLs;
+const getLibURLs = () => libURLs ||= Promise.all([
+  blobURL(CDN + '@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js', 'text/javascript'),
+  blobURL(CDN + '@ffmpeg/core@0.12.6/dist/esm/ffmpeg-core.js', 'text/javascript'),
+  blobURL(CDN + '@ffmpeg/core@0.12.6/dist/esm/ffmpeg-core.wasm', 'application/wasm'),
+]).catch(e => { libURLs = null; throw e; });
+
+let ff = null, ffReady = false, logs = [], cancelled = false;
+
+async function load() {
+  if (ff && ffReady) return ff;
+  if (typeof FFmpegWASM === 'undefined') throw new Error('Could not load the converter. Check your connection and reload.');
+  say('Loading the converter (about 30 MB, first time only)...');
+  const f = new FFmpegWASM.FFmpeg();
+  ff = f; ffReady = false;
+  f.on('log', ({ message }) => { logs = [...logs, message].slice(-6); });
+  try {
+    const [classWorkerURL, coreURL, wasmURL] = await getLibURLs();
+    await f.load({ classWorkerURL, coreURL, wasmURL });
+  } catch (e) {
+    if (cancelled) throw e;
+    killFF();
+    throw new Error('Could not load the converter. Check your connection and try again.');
+  }
+  if (ff !== f) throw new Error('cancelled');
+  ffReady = true;
+  return f;
+}
+
+// Stops ffmpeg and frees all its memory. The WebAssembly heap grows with the size
+// of the video and never shrinks, so the only way to give it back is to end the worker.
+function killFF() {
+  const f = ff; ff = null; ffReady = false;
+  try { f?.terminate(); } catch {}
+}
+
+// Bitrate for one part. "autoN" means: spend about N MB on this part. A short part gets a much higher
+// bitrate than a 30-second one, which is why short clips stay sharp. Never more than the source can use.
+const KEEP_MB = 15.5;       // a video this small and this short is handed back untouched
+function partKbps(spec, partSec, srcKbps) {
+  const m = /^auto(\d+)$/.exec(String(spec));
+  if (!m) return Number(spec);
+  const budget = Math.floor(Number(m[1]) * 8388.608 / Math.max(partSec, 1) - 128);
+  const cap = Math.max(1500, srcKbps * 1.2);
+  return Math.round(Math.max(800, Math.min(budget, 12000, cap)));
+}
+const probe = file => new Promise((res, rej) => {
+  const v = document.createElement('video');
+  const url = URL.createObjectURL(file);
+  v.preload = 'metadata';
+  v.onloadedmetadata = () => { res({ dur: v.duration, w: v.videoWidth, h: v.videoHeight }); URL.revokeObjectURL(url); };
+  v.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Could not read this video.')); };
+  v.src = url;
+});
+
+const duration = file => new Promise((res, rej) => {
+  const v = document.createElement('video');
+  const url = URL.createObjectURL(file);
+  v.preload = 'metadata';
+  v.onloadedmetadata = () => { res(v.duration); URL.revokeObjectURL(url); };
+  v.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Could not read this video.')); };
+  v.src = url;
+});
+
+// Sharpen: a mild luma-only unsharp mask. Many soft videos (re-saved, already compressed) look much crisper with it.
+// The standard converter uses ffmpeg's unsharp filter. Fast mode does the same maths on the phone's GPU (WebGL).
+function makeSharpener(amount) {
+  let src, sctx, out, gl, tex;
+  const init = (w, h) => {
+    src = new OffscreenCanvas(w, h); sctx = src.getContext('2d');
+    out = new OffscreenCanvas(w, h);
+    gl = out.getContext('webgl', { alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
+    if (!gl) throw new Error('WebGL is not available');
+    const sh = (type, code) => {
+      const o = gl.createShader(type); gl.shaderSource(o, code); gl.compileShader(o);
+      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(o));
+      return o;
+    };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;
+uniform sampler2D t;uniform vec2 px;uniform float amt;varying vec2 uv;
+float Y(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
+float k(int i){return (i==0||i==4)?1.:((i==1||i==3)?4.:6.);}
+void main(){
+  vec3 c=texture2D(t,uv).rgb;
+  float b=0.;
+  for(int i=0;i<5;i++){for(int j=0;j<5;j++){
+    b+=k(i)*k(j)*Y(texture2D(t,uv+vec2(float(i-2),float(j-2))*px).rgb);
+  }}
+  b/=256.;
+  gl_FragColor=vec4(clamp(c+amt*(Y(c)-b),0.,1.),1.);
+}`));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('shader link failed');
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform2f(gl.getUniformLocation(pr, 'px'), 1 / w, 1 / h);
+    gl.uniform1f(gl.getUniformLocation(pr, 'amt'), amount);
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.viewport(0, 0, w, h);
+  };
+  // Used as Mediabunny's per-frame `process` function.
+  return sample => {
+    if (!gl) init(sample.displayWidth, sample.displayHeight);
+    sample.draw(sctx, 0, 0);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    return out;
+  };
+}
+
+// Enhance filters, applied after resizing: denoise (hqdn3d), sharpen (unsharp), contrast and color (eq).
+const ENH = {
+  light:  'hqdn3d=1.5:1.5:3:3,unsharp=5:5:0.5:5:5:0.0,eq=contrast=1.03:saturation=1.08',
+  medium: 'hqdn3d=2:2:4:4,unsharp=5:5:0.8:5:5:0.0,eq=contrast=1.05:saturation=1.12',
+  strong: 'hqdn3d=3:3:5:5,unsharp=5:5:1.1:5:5:0.0,eq=contrast=1.07:saturation=1.18',
+};
+
+// Returns whether the enhance filters were really applied. `enhance` is null or { filters, up }.
+async function slowCompress(file, side, crf, kbps, split, from, enhance, sharp) {
+  if (file.size > SLOW_MAX_MB * 1048576) throw new Error(`This file is too big for the standard method (limit about ${SLOW_MAX_MB} MB).`);
+  const dur = await duration(file);
+  const count = split ? Math.max(1, Math.ceil((dur - 0.5) / 30)) : 1;
+  const srcKbps = file.size * 8 / 1000 / dur;
+  const f = await load();
+  if (cancelled) throw new Error('cancelled');
+  await f.writeFile('in', new Uint8Array(await file.arrayBuffer()));
+  const sharpChain = sharp ? `,unsharp=5:5:${sharp}:5:5:0.0` : '';
+  let enh = enhance ? ',' + enhance.filters : sharpChain;
+  const box = enhance?.up ? `scale=${side}:${side}` : `scale=min(${side}\\,iw):min(${side}\\,ih)`;
+  const vf = `${box}:force_original_aspect_ratio=decrease:force_divisible_by=2${enhance ? ':flags=lanczos' : ''}`;
+  let enhFailed = false;
+  for (let i = from; i < count; i++) {
+    if (cancelled) throw new Error('cancelled');
+    const name = `status-${i + 1}.mp4`;
+    const onProg = ({ progress }) => { $('bar').value = Math.min(1, Math.max(0, progress)); };
+    f.on('progress', onProg);
+    $('bar').value = 0;
+    say(`Compressing part ${i + 1} of ${count}${enh ? ' with Enhance (slow)' : ''}. Keep this tab open.`);
+    const partSec = split ? Math.min(30, dur - i * 30) : dur;
+    const pk = partKbps(kbps, partSec, srcKbps);
+    // aq-mode=3 gives dark areas (sunsets, night shots) more bits, so they stop turning to mush.
+    const run = chain => f.exec([
+      '-y', '-ss', String(i * 30), '-i', 'in', ...(split ? ['-t', '30'] : []),
+      '-vf', chain, '-c:v', 'libx264', '-preset', 'faster', '-profile:v', 'high', '-crf', crf,
+      '-x264-params', 'aq-mode=3', '-maxrate', `${pk}k`, '-bufsize', `${pk * 2}k`, '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', name,
+    ]);
+    let code = await run(vf + enh);
+    if (code !== 0 && enh && !cancelled) {
+      // The enhance filters may be missing from this converter build: carry on without them.
+      enh = sharpChain; enhFailed = true;
+      try { await f.deleteFile(name); } catch {}
+      say(`Compressing part ${i + 1} of ${count}. Keep this tab open.`);
+      code = await run(vf);
+    }
+    f.off('progress', onProg);
+    if (cancelled) throw new Error('cancelled');
+    if (code !== 0) throw new Error('Conversion failed.\n' + logs.join(' ').slice(-200));
+    const data = await f.readFile(name);
+    await f.deleteFile(name);
+    addPart(new Blob([data], { type: 'video/mp4' }), name);
+  }
+  if (enhFailed) $('note').textContent = 'The enhance filters did not work in this converter, so the video was compressed without them.';
+  return !!enhance && !enhFailed;
+}
+
+// ---------- Fast converter (WebCodecs through Mediabunny, uses the phone's video chip) ----------
+// Loaded only when needed. Any problem at all makes the app fall back to the standard converter.
+let mbPromise, curConv = null;
+const getMB = () => mbPromise ||= import(MEDIABUNNY).catch(e => { mbPromise = null; throw e; });
+const even = n => Math.max(2, Math.round(n / 2) * 2);
+// Tracks we must not lose silently (a lost audio track would make a muted video).
+const LOST = ['unknown_source_codec', 'undecodable_source_codec', 'no_encodable_target_codec'];
+
+async function fastCompress(file, side, kbpsSpec, split, sharp) {
+  const MB = await getMB();
+  const open = () => new MB.Input({ source: new MB.BlobSource(file), formats: MB.ALL_FORMATS });
+
+  const input = open();
+  const track = await input.getPrimaryVideoTrack();
+  if (!track) throw new Error('no video track found');
+  const dur = await input.computeDuration();
+  if (!(dur > 0)) throw new Error('could not read the length');
+  const k = Math.min(1, side / track.displayWidth, side / track.displayHeight);
+  const w = even(track.displayWidth * k), h = even(track.displayHeight * k);
+  const count = split ? Math.max(1, Math.ceil((dur - 0.5) / 30)) : 1;
+  const srcKbps = file.size * 8 / 1000 / dur;
+
+  for (let i = partFiles.length; i < count; i++) {
+    if (cancelled) throw new Error('cancelled');
+    const kbps = partKbps(kbpsSpec, split ? Math.min(30, dur - i * 30) : dur, srcKbps);
+    say(`Compressing part ${i + 1} of ${count} (fast mode). Keep this tab open.`);
+    $('bar').value = 0;
+    const output = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new MB.BufferTarget() });
+    const conv = await MB.Conversion.init({
+      input: open(), output, showWarnings: false,
+      video: { width: w, height: h, fit: 'fill', codec: 'avc', bitrate: kbps * 1000, forceTranscode: true, ...(sharp ? { process: makeSharpener(1.5 * sharp) } : {}) },
+      ...(split ? { trim: { start: i * 30, end: Math.min(dur, (i + 1) * 30) } } : {}),
+    });
+    if (!conv.isValid) throw new Error('this video format is not supported');
+    const lost = conv.discardedTracks.filter(d => LOST.includes(d.reason) && !(d.track.type === 'subtitle' || d.track.isSubtitleTrack?.()));
+    if (lost.length) throw new Error('part of this video cannot be converted this way');
+
+    let last = Date.now(), stalled = false;
+    conv.onProgress = p => { last = Date.now(); $('bar').value = Math.min(1, Math.max(0, p)); };
+    const dog = setInterval(() => {
+      if (Date.now() - last > STALL_MS) { stalled = true; conv.cancel().catch(() => {}); }
+    }, 3000);
+    curConv = conv;
+    try {
+      await conv.execute();
+    } catch (e) {
+      if (cancelled) throw e;
+      throw new Error(stalled ? 'the phone encoder stopped responding' : (e.message || 'encoder error'));
+    } finally {
+      clearInterval(dog); curConv = null;
+    }
+    const buf = output.target.buffer;
+    if (!buf || buf.byteLength < 1024) throw new Error('the encoder produced an empty file');
+    addPart(new Blob([buf], { type: 'video/mp4' }), `status-${i + 1}.mp4`);
+  }
+}
+
+// ---------- Output parts ----------
+let partURLs = [], partFiles = [];
+
+function clearParts() {
+  partURLs.forEach(u => URL.revokeObjectURL(u));
+  partURLs = []; partFiles = [];
+  $('out').innerHTML = ''; $('stats').hidden = true; $('cmp').innerHTML = '';
+}
+
+function addPart(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const file = new File([blob], name, { type: 'video/mp4' });
+  partURLs.push(url); partFiles.push(file);
+  const d = document.createElement('div');
+  d.className = 'part';
+  d.innerHTML = `<video src="${url}" controls playsinline></video><p>${name}, ${(blob.size / 1048576).toFixed(1)} MB</p>`;
+  const save = document.createElement('a');
+  save.className = 'go'; save.href = url; save.download = name; save.textContent = 'Save to phone';
+  d.append(save);
+  if (navigator.canShare?.({ files: [file] })) {
+    const b = document.createElement('button');
+    b.textContent = 'Share to WhatsApp';
+    b.onclick = () => navigator.share({ files: [file] }).catch(() => {});
+    d.append(b);
+  }
+  $('out').append(d);
+}
+
+function addShareAll() {
+  if (partFiles.length < 2 || !navigator.canShare?.({ files: partFiles })) return;
+  const b = document.createElement('button');
+  b.textContent = `Share all ${partFiles.length} parts to WhatsApp`;
+  b.onclick = () => navigator.share({ files: partFiles }).catch(() => {});
+  $('out').prepend(b);
+}
+
+// ---------- Compress ----------
+let busy = false, fastBroken = false;
+function setBusy(on) {
+  busy = on;
+  $('go').disabled = on;
+  document.querySelectorAll('.hdbtn').forEach(b => { b.disabled = on; });
+  $('cancel').hidden = !on; $('bar').hidden = !on;
+  if (on) $('bar').value = 0;
+  ring(on ? 'run' : 'off');
+}
+
+let picked = null;
+$('go').onclick = () => compress(picked);
+$('cancel').onclick = () => {
+  if (!busy) return;
+  cancelled = true;
+  say('Cancelling...');
+  try { curConv?.cancel().catch(() => {}); } catch {}
+  killFF();
+};
+
+async function compress(file) {
+  if (busy) return;
+  if (!file) return say('Choose a video first.', true);
+  const wantEnh = $('enh').checked;
+  const wantFast = fastAvailable && $('fast').checked && !wantEnh && !fastBroken;
+  const maxMB = wantFast ? FAST_MAX_MB : SLOW_MAX_MB;
+  if (file.size > maxMB * 1048576) {
+    return say(`This file is too big to convert here (limit about ${maxMB} MB).`, true);
+  }
+  cancelled = false;
+  setBusy(true); clearParts(); previewFile(file);
+  $('note').textContent = '';
+  let lock, ok = false;
+  try { lock = await navigator.wakeLock?.request('screen'); } catch {}
+  try {
+    const [side, crf, kbps] = quality();
+    const split = $('split').checked;
+    let mode = 'standard mode';
+    let fastDone = false, kept = false;
+    // The app senses the video. Bits per pixel per frame says how soft it is (30 fps assumed):
+    // soft, heavily compressed videos get the full sharpen, crisper ones a gentle touch, and a crisp,
+    // short, light MP4 is left exactly as it is because any re-encode could only lose quality.
+    let sharpAmt = $('sharp').checked && !wantEnh ? 1 : 0;
+    try {
+      const info = await probe(file);
+      if (sharpAmt && info.dur > 0 && info.w > 0) {
+        const bpp = file.size * 8 / (info.dur * info.w * info.h * 30);
+        if (bpp >= 0.12) {
+          sharpAmt = 0.5;
+          if (String(kbps).startsWith('auto') && /mp4/i.test(file.type) && file.size <= KEEP_MB * 1048576 && info.dur <= 30.5 && Math.max(info.w, info.h) <= 1920) {
+            addPart(file, 'status-1.mp4');
+            kept = true; fastDone = true; mode = 'original kept, no quality lost';
+          }
+        } else if (bpp >= 0.08) sharpAmt = 0.6;
+      }
+    } catch {}
+    if (wantFast && !kept) {
+      try {
+        await fastCompress(file, Number(side), kbps, split, sharpAmt);
+        fastDone = true; mode = sharpAmt ? 'fast mode, sharpened' : 'fast mode';
+      } catch (e) {
+        if (cancelled) throw e;
+        // Anything went wrong: carry on with the standard converter, keeping any parts that already finished,
+        // and do not try the fast way again until the app is reopened.
+        fastBroken = true;
+        $('note').textContent = 'The quick method did not work on this phone, so the slower one was used. It can take a little longer.';
+      }
+    }
+    if (!fastDone) {
+      const enhance = wantEnh ? { filters: ENH[$('enhlvl').value] || ENH.light, up: $('up').checked } : null;
+      if (await slowCompress(file, side, crf, kbps, split, partFiles.length, enhance, sharpAmt)) mode = 'standard mode, enhanced';
+      else if (sharpAmt) mode = 'standard mode, sharpened';
+    }
+    addShareAll();
+    const n = partFiles.length;
+    const newMB = partFiles.reduce((t, f) => t + f.size, 0) / 1048576, oldMB = file.size / 1048576;
+    showStats(file, oldMB, newMB);
+    say((newMB < oldMB ? `Saved ${(oldMB - newMB).toFixed(1)} MB. Nice.` : 'Done.') + ` ${n} part${n > 1 ? 's' : ''} ready${kept ? ' (already crisp, kept as it is)' : ''}. Share to WhatsApp, then pick My status.`);
+    ok = true;
+  } catch (e) {
+    if (cancelled) {
+      const n = partFiles.length;
+      say(n ? `Cancelled. ${n} finished part${n > 1 ? 's are' : ' is'} kept below.` : 'Cancelled.');
+    } else {
+      say(e.message || String(e), true);
+    }
+  } finally {
+    killFF(); // free the video from memory, the converter reloads quickly next time
+    curConv = null;
+    setBusy(false);
+    if (ok) ring('done');
+    lock?.release?.();
+  }
+}
+
+// ---------- Link -> media without watermark (video, photos, slideshows) ----------
+// Unofficial third-party services. If one stops working, change its address.
+// TikTok: tikwm.com. Everything else (Instagram, Facebook, YouTube, X, Reddit, Pinterest, Snapchat...): a Cobalt server.
+const TIKTOK_API = 'https://www.tikwm.com/api/';
+const COBALT_DEFAULTS = ['https://api.cobalt.tools/']; // tried after the server you set in "Download server"
+const DL_MAX_MB = 400;      // bigger downloads are not held in memory: the app offers an Open link instead
+const DL_PARALLEL = 3;
+let resultURLs = [];
+const ttSay = (t, err) => { $('ttmsg').textContent = t; $('ttmsg').className = err ? 'err' : ''; say(String(t).split('\n')[0], err); };
+
+// Remembered download server
+const loadSrv = () => { try { return JSON.parse(localStorage.getItem('sc_srv')) || {}; } catch { return {}; } };
+(() => {
+  const s = loadSrv();
+  if (s.url) $('srvurl').value = s.url;
+  if (s.key) $('srvkey').value = s.key;
+  const save = () => { try { localStorage.setItem('sc_srv', JSON.stringify({ url: $('srvurl').value.trim(), key: $('srvkey').value.trim() })); } catch {} };
+  $('srvurl').addEventListener('change', save);
+  $('srvkey').addEventListener('change', save);
+})();
+
+// Paste button: reads the clipboard and drops the link into the box.
+if (!navigator.clipboard?.readText) $('paste').hidden = true;
+$('paste').onclick = async () => {
+  try {
+    const link = (await navigator.clipboard.readText()).match(/https?:\/\/\S+/)?.[0];
+    if (!link) return ttSay('No link found on the clipboard.', true);
+    $('tt').value = link;
+    ttSay('Link pasted. Tap Get media without watermark.');
+  } catch {
+    ttSay('Could not read the clipboard. Press and hold in the box and paste instead.', true);
+  }
+};
+
+// Share target: when installed, "Share > Status Compressor" from any app fills the box.
+(() => {
+  const p = new URLSearchParams(location.search);
+  const link = [p.get('url'), p.get('text'), p.get('title')].join(' ').match(/https?:\/\/\S+/)?.[0];
+  if (!link) return;
+  $('tt').value = link;
+  ttSay('Link received. Tap Get media without watermark.');
+  history.replaceState(null, '', location.pathname);
+})();
+
+const isTikTok = l => /^https?:\/\/([^/]*\.)?tiktok\.com\//i.test(l);
+const absURL = (u, base) => new URL(u, base).href;
+
+// A problem with the link itself (private post, unsupported site): trying another server will not help.
+class LinkError extends Error {}
+// Cobalt error codes look like "error.api.content.post.private". Matched by their ending.
+const COBALT_ERRORS = [
+  ['post.private', 'That post is private.'],
+  ['post.age', 'That post is age-restricted, so it cannot be fetched.'],
+  ['post.unavailable', 'That post is not available. It may have been deleted.'],
+  ['video.unavailable', 'That video is not available.'],
+  ['video.live', 'Live streams cannot be downloaded.'],
+  ['video.too_long', 'That video is too long for the server.'],
+  ['link.unsupported', 'That site or link type is not supported.'],
+  ['link.invalid', 'That does not look like a valid link.'],
+  ['fetch.empty', 'Nothing to download was found at that link.'],
+];
+
+// Live Photo posts: each slide is a short moving clip. Look through the service's answer for extra video links
+// (never the watermarked copy, covers, avatars or the music).
+const SKIP_KEYS = /^(wmplay|wm_.*|avatar.*|cover.*|origin_cover|ai_dynamic_cover|dynamic_cover|music|music_info|author)$/i;
+function findVideoURLs(obj, skip) {
+  const out = new Set();
+  const walk = (v, key) => {
+    if (key && SKIP_KEYS.test(key)) return;
+    if (typeof v === 'string') {
+      if (/^https?:\/\//i.test(v) && (/\.mp4(\?|$)/i.test(v) || /mime_type=video|video_mp4|\/video\/tos/i.test(v))) out.add(v);
+    } else if (Array.isArray(v)) v.forEach(x => walk(x, key));
+    else if (v && typeof v === 'object') for (const k in v) walk(v[k], k);
+  };
+  walk(obj);
+  skip.forEach(u => out.delete(u));
+  return [...out];
+}
+let lastRaw = '';
+
+async function viaTikTok(link) {
+  const r = await fetch(TIKTOK_API, { method: 'POST', body: new URLSearchParams({ url: link, hd: '1' }) });
+  const j = await r.json();
+  if (j.code !== 0 || !j.data) throw new LinkError(j.msg || 'No media found for that link.');
+  const d = j.data;
+  try { lastRaw = JSON.stringify(d, null, 1).slice(0, 8000); } catch { lastRaw = ''; }
+  const mi = d.music_info || {};
+  const song = { title: mi.title || '', author: mi.author || '', original: !!mi.original, cover: mi.cover ? absURL(mi.cover, TIKTOK_API) : '', url: (mi.play || (typeof d.music === 'string' ? d.music : '')) ? absURL(mi.play || d.music, TIKTOK_API) : '' };
+  if (d.images?.length) {
+    const list = d.images.map((u, i) => ({ type: 'photo', url: absURL(u, TIKTOK_API), name: `tiktok-photo-${i + 1}.jpg` }));
+    const m = d.music || d.music_info?.play;
+    if (m) list.music = absURL(m, TIKTOK_API);
+    const v = d.hdplay || d.play; // some slideshow posts come with TikTok's own rendered video
+    if (v && v !== m) list.official = absURL(v, TIKTOK_API);
+    const live = findVideoURLs(d, [v, m, d.wmplay].filter(Boolean).map(u => absURL(u, TIKTOK_API)));
+    if (live.length) list.live = live.slice(0, 30);
+    list.song = song;
+    return list;
+  }
+  const u = d.hdplay || d.play;
+  if (!u) throw new LinkError('No media found for that link.');
+  const one = [{ type: 'video', url: absURL(u, TIKTOK_API), name: 'tiktok.mp4' }];
+  one.song = song;
+  return one;
+}
+
+async function viaCobalt(server, key, link) {
+  const headers = { Accept: 'application/json', 'Content-Type': 'application/json' };
+  if (key) headers.Authorization = 'Api-Key ' + key;
+  const r = await fetch(server, { method: 'POST', headers, body: JSON.stringify({ url: link, videoQuality: '1080', filenameStyle: 'basic' }) });
+  let j;
+  try { j = await r.json(); } catch { throw new Error('the server gave an unreadable reply'); }
+  lastRaw = JSON.stringify(j, null, 1).slice(0, 8000);
+  if (j.status === 'error') {
+    const code = String(j.error?.code || j.error || '');
+    const hit = COBALT_ERRORS.find(([k]) => code.endsWith(k));
+    if (hit) throw new LinkError(hit[1]);
+    if (/auth|jwt|api[_.]?key/i.test(code)) throw new Error('the server needs an API key');
+    if (/rate/i.test(code)) throw new Error('the server is busy, try again in a minute');
+    throw new Error(code.replace(/^error\.api\./, '') || 'the server could not fetch it');
+  }
+  if (j.status === 'tunnel' || j.status === 'redirect') {
+    const name = j.filename || 'download';
+    const photo = /\.(jpe?g|png|webp|gif|heic|avif)$/i.test(name) && !/\.gif$/i.test(name);
+    return [{ type: photo ? 'photo' : 'video', url: absURL(j.url, server), name }];
+  }
+  if (j.status === 'picker' && Array.isArray(j.picker) && j.picker.length) {
+    const list = j.picker.filter(p => p?.url).map((p, i) => {
+      const photo = p.type === 'photo';
+      return { type: photo ? 'photo' : 'video', url: absURL(p.url, server), name: `${photo ? 'photo' : 'video'}-${i + 1}.${photo ? 'jpg' : 'mp4'}` };
+    });
+    if (j.audio) list.music = absURL(j.audio, server);
+    return list;
+  }
+  throw new Error('the server gave a reply this app cannot use');
+}
+
+// A downloader API on RapidAPI: put its get-info address in "Download server" and your key in the key box.
+const isRapid = u => /^https:\/\/[^/]+\.p\.rapidapi\.com\//i.test(u || '');
+async function viaRapid(server, key, link) {
+  const api = new URL(server);
+  api.pathname = api.pathname.replace(/\/+$/, '');
+  api.searchParams.set('url', link);
+  const r = await fetch(api, { headers: { 'X-RapidAPI-Key': key, 'X-RapidAPI-Host': api.hostname }, signal: AbortSignal.timeout(90000) });
+  let j;
+  try { j = await r.json(); } catch { throw new Error('the server gave an unreadable reply'); }
+  lastRaw = JSON.stringify(j, null, 1).slice(0, 8000);
+  if (!r.ok || j.error || !j.download_url) throw new Error(j.message || `no video returned (code ${r.status})`);
+  const photo = /photo|image/i.test(j.type || '');
+  return [{ type: photo ? 'photo' : 'video', url: j.download_url, name: `${j.hosting || 'download'}.${photo ? 'jpg' : 'mp4'}` }];
+}
+
+// Returns the list of media files (video or photo) found behind a link.
+async function resolveLink(link) {
+  let lastErr = null, tried = 0;
+  if (isTikTok(link)) {
+    tried++;
+    try { return await viaTikTok(link); }
+    catch (e) { lastErr = e; }
+  }
+  const s = loadSrv();
+  if (isRapid(s.url)) {
+    try { return await viaRapid(s.url, s.key, link); }
+    catch (e) { throw new Error(`The download API failed: ${e.message}`); }
+  }
+  const servers = [...new Set([s.url, ...COBALT_DEFAULTS].filter(Boolean).map(u => u.replace(/\/?$/, '/')))];
+  for (const srv of servers) {
+    tried++;
+    try { return await viaCobalt(srv, srv === (s.url || '').replace(/\/?$/, '/') ? s.key : '', link); }
+    catch (e) {
+      if (e instanceof LinkError) throw e;
+      // Keep the most useful complaint: a server's own message beats a plain network failure.
+      if (!lastErr || lastErr instanceof TypeError) lastErr = e;
+    }
+  }
+  if (lastErr instanceof TypeError || !lastErr) {
+    throw new Error('Could not reach a download server from this page. Check your connection, or add a working server under Download server (advanced).');
+  }
+  if (lastErr instanceof LinkError) throw lastErr;
+  throw new Error(`The download server said: ${lastErr.message}. Try again later, or set another server under Download server (advanced).`);
+}
+
+const extFor = (mime, type) => ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif', 'image/heic': 'heic', 'video/webm': 'webm', 'video/quicktime': 'mov' }[mime] || (type === 'photo' ? 'jpg' : 'mp4'));
+
+// Downloads one item into a File, with progress. Throws if it is too big or the browser blocks it.
+async function downloadItem(it, onProg, strict) {
+  const res = await fetch(it.url);
+  if (!res.ok) throw new Error('Download failed.');
+  if (strict && !/^video\//i.test(res.headers.get('content-type') || '')) throw new Error('not a video');
+  const len = Number(res.headers.get('content-length')) || 0;
+  if (len > DL_MAX_MB * 1048576) throw new Error('too big');
+  let blob;
+  if (res.body?.getReader) {
+    const rd = res.body.getReader(), chunks = []; let got = 0;
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      chunks.push(value); got += value.length;
+      if (got > DL_MAX_MB * 1048576) { try { rd.cancel(); } catch {} throw new Error('too big'); }
+      if (len) onProg(got / len);
+    }
+    blob = new Blob(chunks);
+  } else blob = await res.blob();
+  let mime = (res.headers.get('content-type') || blob.type || '').split(';')[0].trim().toLowerCase();
+  const want = it.type === 'photo' ? 'image/' : 'video/';
+  if (!mime.startsWith(want)) mime = it.type === 'photo' ? 'image/jpeg' : 'video/mp4';
+  const base = it.name.replace(/\.[^.]+$/, '') || (it.type === 'photo' ? 'photo' : 'video');
+  return new File([blob], `${base}.${extFor(mime, it.type)}`, { type: mime });
+}
+
+$('dbgcopy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('dbgtxt').textContent); $('dbgcopy').textContent = 'Copied'; }
+  catch { $('dbgcopy').textContent = 'Press and hold the text above to copy'; }
+  setTimeout(() => { $('dbgcopy').textContent = 'Copy details'; }, 2500);
+};
+
+function clearResults() {
+  resultURLs.forEach(u => URL.revokeObjectURL(u));
+  resultURLs = [];
+  $('items').innerHTML = '';
+  $('tools').innerHTML = '';
+  $('dbg').hidden = true; $('dbgtxt').textContent = ''; lastRaw = '';
+  slideCard = null; clipBox = null; comboCard = null;
+  songRun++; currentSong = null; $('songbox').innerHTML = '';
+  $('ready').hidden = true;
+}
+
+function makeCard(it) {
+  const d = document.createElement('div');
+  d.className = 'part';
+  const info = document.createElement('p');
+  info.textContent = 'Waiting...';
+  d.append(info);
+  $('items').append(d);
+  return { d, info };
+}
+
+function fillCard(card, it, file, total) {
+  const url = URL.createObjectURL(file);
+  resultURLs.push(url);
+  if (it.live) {
+    const t = document.createElement('div');
+    t.className = 'livetile'; t.innerHTML = '<b>&#9673;</b> Live Photo';
+    const p = document.createElement('p');
+    p.textContent = `${file.name}, ${(file.size / 1048576).toFixed(1)} MB`;
+    const dl = document.createElement('a');
+    dl.className = 'go'; dl.href = url; dl.download = file.name; dl.textContent = 'Download'; dl.dataset.save = '1';
+    card.d.replaceChildren(t, p, dl);
+    return;
+  }
+  const el = document.createElement(it.type === 'photo' ? 'img' : 'video');
+  el.src = url;
+  if (it.type === 'photo') el.alt = file.name; else { el.controls = true; el.playsInline = true; }
+  card.d.replaceChildren(el);
+  const p = document.createElement('p');
+  p.textContent = `${file.name}, ${(file.size / 1048576).toFixed(1)} MB`;
+  card.d.append(p);
+  const save = document.createElement('a');
+  save.className = 'go'; save.href = url; save.download = file.name; save.textContent = it.type === 'video' ? 'Save video (MP4)' : 'Save to phone';
+  card.d.append(save);
+  if (navigator.canShare?.({ files: [file] })) {
+    const b = document.createElement('button');
+    b.className = 'sec'; b.textContent = 'Share';
+    b.onclick = () => navigator.share({ files: [file] }).catch(() => {});
+    card.d.append(b);
+  }
+  if (it.type === 'video') {
+    const mb = document.createElement('button');
+    mb.className = 'sec'; mb.textContent = it.soundIsMusic ? 'Save without music' : 'Save without sound';
+    mb.onclick = () => saveMuted(file, it.soundIsMusic, mb);
+    card.d.append(mb);
+    const m3 = document.createElement('button');
+    m3.className = 'sec'; m3.textContent = 'Save as MP3';
+    m3.onclick = () => saveVideoAsMp3(file, m3);
+    card.d.append(m3);
+    const h = document.createElement('button');
+    h.className = 'hdbtn'; h.textContent = 'Prepare for Status (HD)';
+    h.onclick = () => sendToCompressor(file);
+    card.d.append(h);
+  }
+  save.dataset.save = '1';
+}
+
+function failCard(card, it, why) {
+  const p = document.createElement('p');
+  p.className = 'err';
+  p.textContent = why === 'too big'
+    ? 'This file is too big to hold in the browser. Tap Open, then press and hold to save it.'
+    : 'Your browser blocked the direct download. Tap Open, then press and hold to save it.';
+  const a = document.createElement('a');
+  a.className = 'go'; a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open to save it';
+  card.d.replaceChildren(p, a);
+}
+
+// ---------- Save without music ----------
+// Takes the sound off a video without touching the picture (no re-encoding, so it is quick and loses no quality).
+// A video's sound is one track: for a plain video it can include speech, so that version is simply muted.
+// For videos made from photos or Live Photos the sound is the song, so there it is exactly "without music".
+// Returns null when the video has no sound already.
+async function muteVideo(file, isMusic) {
+  const base = file.name.replace(/\.[^.]+$/, '') || 'video';
+  const name = `${base}-${isMusic ? 'no-music' : 'no-sound'}.mp4`;
+  try {
+    const MB = await getMB();
+    const input = new MB.Input({ source: new MB.BlobSource(file), formats: MB.ALL_FORMATS });
+    if (!(await input.getPrimaryAudioTrack())) return null;
+    const output = new MB.Output({ format: new MB.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new MB.BufferTarget() });
+    const conv = await MB.Conversion.init({ input, output, audio: { discard: true }, showWarnings: false });
+    if (!conv.isValid) throw new Error('not supported');
+    await conv.execute();
+    const buf = output.target.buffer;
+    if (!buf || buf.byteLength < 1024) throw new Error('empty file');
+    return new File([buf], name, { type: 'video/mp4' });
+  } catch {}
+  // Fallback: the standard converter, still without re-encoding the picture.
+  cancelled = false;
+  const f = await load();
+  await f.writeFile('in', new Uint8Array(await file.arrayBuffer()));
+  if (!(await probeClip(f, 'in')).audio) return null;
+  const code = await f.exec(['-y', '-i', 'in', '-map', '0:v:0', '-an', '-c:v', 'copy', '-movflags', '+faststart', 'mute.mp4']);
+  if (code !== 0) throw new Error('could not remove the sound');
+  return new File([await f.readFile('mute.mp4')], name, { type: 'video/mp4' });
+}
+
+let muting = false;
+async function saveMuted(file, isMusic, btn) {
+  if (busy || slideBusy || dling || muting || mp3ing) return ttSay('Wait for the current job to finish first.', true);
+  muting = true;
+  const label = btn.textContent, noun = isMusic ? 'music' : 'sound';
+  btn.disabled = true; btn.textContent = `Removing the ${noun}…`;
+  try {
+    const out = await muteVideo(file, isMusic);
+    if (!out) { ttSay('This video has no sound already, so just use Save to phone.'); return; }
+    const url = URL.createObjectURL(out); resultURLs.push(url);
+    const a = document.createElement('a'); a.href = url; a.download = out.name;
+    const save = () => { document.body.append(a); a.click(); a.remove(); };
+    save();
+    btn.onclick = save;                         // if the phone did not save it, tapping again will
+    btn.textContent = `Saved without ${noun}. Tap to save again`;
+    ttSay(`${out.name} saved (${(out.size / 1048576).toFixed(1)} MB). If nothing downloaded, tap the button again.`);
+    return;
+  } catch (e) {
+    ttSay(`Could not remove the ${noun}${e?.message ? ': ' + e.message : '.'}`, true);
+  } finally {
+    killFF(); muting = false; btn.disabled = false;
+    if (btn.textContent.startsWith('Removing')) btn.textContent = label;
+  }
+}
+
+// ---------- Slideshow video (photos + music -> one MP4, like the TikTok slideshow) ----------
+const SW = 720, SH = 1280, SFPS = 30, XFADE = 0.4, ZOOM = 0.06;
+
+// One finished slide: blurred background plus the photo fitted inside, drawn once and reused for every frame.
+async function prepSlide(file) {
+  const bmp = await createImageBitmap(file);
+  const oc = document.createElement('canvas');
+  oc.width = SW; oc.height = SH;
+  const c = oc.getContext('2d');
+  c.fillStyle = '#000'; c.fillRect(0, 0, SW, SH);
+  const cover = Math.max(SW / bmp.width, SH / bmp.height), fit = Math.min(SW / bmp.width, SH / bmp.height);
+  if (fit < cover * 0.98) { // the photo does not fill the frame: blur a copy behind it
+    try { c.filter = 'blur(24px)'; } catch {}
+    c.drawImage(bmp, (SW - bmp.width * cover) / 2, (SH - bmp.height * cover) / 2, bmp.width * cover, bmp.height * cover);
+    c.filter = 'none';
+  }
+  const k = fit < cover * 0.98 ? fit : cover;
+  c.drawImage(bmp, (SW - bmp.width * k) / 2, (SH - bmp.height * k) / 2, bmp.width * k, bmp.height * k);
+  bmp.close?.();
+  return oc;
+}
+
+// Draws the frame at time t: slow zoom on each photo and a short crossfade between photos.
+function drawFrame(ctx, slides, sec, t) {
+  const n = slides.length, i = Math.min(n - 1, Math.floor(t / sec)), local = t - i * sec;
+  const put = (s, z, a) => {
+    ctx.globalAlpha = a;
+    ctx.drawImage(s, SW * (1 - z) / 2, SH * (1 - z) / 2, SW * z, SH * z);
+  };
+  ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, SW, SH);
+  if (i > 0 && local < XFADE) put(slides[i - 1], 1 + ZOOM, 1);
+  put(slides[i], 1 + ZOOM * Math.min(1, local / sec), i > 0 ? Math.min(1, local / XFADE) : 1);
+  ctx.globalAlpha = 1;
+}
+
+// Downloads and decodes the music, cut to the length of the video. Returns null if it cannot.
+async function loadMusic(url, total) {
+  if (!url) return null;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const bytes = await res.arrayBuffer();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ac = new AC();
+    try {
+      const buf = await ac.decodeAudioData(bytes.slice(0));
+      const len = Math.min(buf.length, Math.round(total * buf.sampleRate));
+      const out = ac.createBuffer(buf.numberOfChannels, len, buf.sampleRate);
+      for (let ch = 0; ch < buf.numberOfChannels; ch++) out.copyToChannel(buf.getChannelData(ch).subarray(0, len), ch);
+      return { buffer: out, bytes };
+    } finally { ac.close?.(); }
+  } catch { return null; }
+}
+
+// One photo on its own: the same slow zoom, no fade.
+function drawClip(ctx, slide, sec, t) {
+  const z = 1 + ZOOM * Math.min(1, t / sec);
+  ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, SW, SH);
+  ctx.drawImage(slide, SW * (1 - z) / 2, SH * (1 - z) / 2, SW * z, SH * z);
+}
+
+// The part of the music that belongs to one clip (start and length in seconds).
+function sliceMusic(music, start, len) {
+  if (!music) return null;
+  const b = music.buffer, sr = b.sampleRate;
+  const from = Math.min(b.length, Math.round(start * sr)), n = Math.min(b.length - from, Math.round(len * sr));
+  if (n < sr / 2) return null; // less than half a second of music left: leave that clip silent
+  const out = new AudioBuffer({ length: n, numberOfChannels: b.numberOfChannels, sampleRate: sr });
+  for (let ch = 0; ch < b.numberOfChannels; ch++) out.copyToChannel(b.getChannelData(ch).subarray(from, from + n), ch);
+  return { buffer: out, bytes: music.bytes, offset: start };
+}
+
+// Fast path: draw frames on a canvas and encode them with the phone's chip (Mediabunny).
+// draw(ctx, t) paints the picture at time t seconds.
+async function slideshowFast(draw, total, music, onProg) {
+  const MB = await getMB();
+  const frames = Math.round(total * SFPS);
+  const canvas = document.createElement('canvas');
+  canvas.width = SW; canvas.height = SH;
+  const ctx = canvas.getContext('2d');
+  const output = new MB.Output({ format: new MB.Mp4OutputFormat(), target: new MB.BufferTarget() });
+  // Newer Mediabunny takes `quality`, older takes `bitrate`: try both.
+  const enc = (codec, bitrate) => {
+    const tries = [];
+    if (MB.Quality) tries.push(() => ({ codec, quality: new MB.Quality({ bitrate }) }));
+    tries.push(() => ({ codec, bitrate }));
+    return tries;
+  };
+  const make = (Src, arg, codec, bitrate) => {
+    let last;
+    for (const t of enc(codec, bitrate)) { try { return arg ? new Src(arg, t()) : new Src(t()); } catch (e) { last = e; } }
+    throw last;
+  };
+  const vs = make(MB.CanvasSource, canvas, 'avc', 3_000_000);
+  output.addVideoTrack(vs, { frameRate: SFPS });
+  let as = null;
+  if (music) { as = make(MB.AudioBufferSource, null, 'aac', 128_000); output.addAudioTrack(as); }
+  await output.start();
+  // Audio is handed over without waiting, so it never blocks the picture track.
+  const audioDone = as ? as.add(music.buffer).then(() => as.close?.()) : Promise.resolve();
+  audioDone.catch(() => {});
+  for (let f = 0; f < frames; f++) {
+    if (f % 10 === 0) onProg(f / frames);
+    draw(ctx, f / SFPS);
+    await vs.add(f / SFPS, 1 / SFPS);
+  }
+  vs.close?.();
+  await audioDone;
+  await output.finalize();
+  const buf = output.target.buffer;
+  if (!buf || buf.byteLength < 2048) throw new Error('the encoder produced an empty file');
+  return new Blob([buf], { type: 'video/mp4' });
+}
+
+// Standard path: the photos are written as pictures and joined by ffmpeg (no zoom or fades, but works anywhere).
+async function slideshowSlow(slides, sec, music, onProg) {
+  const f = await load();
+  const total = slides.length * sec;
+  let list = '';
+  for (let i = 0; i < slides.length; i++) {
+    const jpg = await new Promise(r => slides[i].toBlob(r, 'image/jpeg', 0.92));
+    await f.writeFile(`p${i}.jpg`, new Uint8Array(await jpg.arrayBuffer()));
+    list += `file 'p${i}.jpg'\nduration ${sec}\n`;
+  }
+  list += `file 'p${slides.length - 1}.jpg'\n`;
+  await f.writeFile('list.txt', new TextEncoder().encode(list));
+  if (music) await f.writeFile('music', new Uint8Array(music.bytes));
+  const handler = ({ progress }) => onProg(Math.min(1, Math.max(0, progress)));
+  f.on('progress', handler);
+  const code = await f.exec([
+    '-y', '-f', 'concat', '-safe', '0', '-i', 'list.txt', ...(music ? ['-ss', String(music.offset || 0), '-i', 'music'] : []),
+    '-vf', `scale=${SW}:${SH},format=yuv420p,fps=${SFPS}`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23',
+    ...(music ? ['-c:a', 'aac', '-b:a', '128k', '-af', 'apad'] : []),
+    '-t', String(total), '-movflags', '+faststart', 'slideshow.mp4',
+  ]);
+  f.off('progress', handler);
+  if (code !== 0) throw new Error('Conversion failed.');
+  const data = await f.readFile('slideshow.mp4');
+  for (let i = 0; i < slides.length; i++) { try { await f.deleteFile(`p${i}.jpg`); } catch {} }
+  try { await f.deleteFile('slideshow.mp4'); } catch {}
+  return new Blob([data], { type: 'video/mp4' });
+}
+
+// Builds one video: tries the phone's chip first, then the standard converter.
+async function buildVideo(fastDraw, slides, sec, total, music, onProg) {
+  try {
+    if (!fastAvailable) throw new Error('no fast mode');
+    return { blob: await slideshowFast(fastDraw, total, music, onProg), how: 'fast mode' };
+  } catch (e) {
+    return { blob: await slideshowSlow(slides, sec, music, onProg), how: 'standard mode' };
+  }
+}
+
+let slideBusy = false, slideCard = null, clipBox = null;
+
+// Shared wrapper: busy flag, screen lock, progress bar, error message.
+async function runBuild(btns, job) {
+  if (slideBusy) return;
+  slideBusy = true; btns.forEach(b => { b.disabled = true; }); cancelled = false;
+  $('dlbar').hidden = false; $('dlbar').value = 0;
+  let lock; try { lock = await navigator.wakeLock?.request('screen'); } catch {}
+  try { await job(); }
+  catch (e) { ttSay('Could not build the video' + (e?.message ? `: ${e.message}` : '.') + ' You can still save the photos below.', true); }
+  finally {
+    killFF();
+    $('dlbar').hidden = true; btns.forEach(b => { b.disabled = false; }); slideBusy = false;
+    lock?.release?.();
+  }
+}
+
+async function prepAll(photoFiles, musicUrl, sec, wantMusic) {
+  ttSay('Preparing the photos...');
+  const slides = [];
+  for (const f of photoFiles) slides.push(await prepSlide(f));
+  const total = slides.length * sec;
+  let music = null, note = '';
+  if (wantMusic && musicUrl) {
+    ttSay('Getting the music...');
+    music = await loadMusic(musicUrl, total);
+    if (!music) note = ' The music could not be fetched, so there is no sound.';
+  }
+  return { slides, total, music, note };
+}
+
+function makeSlideshow(photoFiles, musicUrl, sec, wantMusic, btns) {
+  return runBuild(btns, async () => {
+    const { slides, total, music, note } = await prepAll(photoFiles, musicUrl, sec, wantMusic);
+    ttSay('Building the slideshow video. Keep this tab open.');
+    const { blob, how } = await buildVideo((c, t) => drawFrame(c, slides, sec, t), slides, sec, total, music, p => { $('dlbar').value = p * 0.95; });
+    const file = new File([blob], `slideshow-${Date.now()}.mp4`, { type: 'video/mp4' });
+    slideCard?.d.remove();
+    const card = makeCard({ type: 'video' });
+    $('items').prepend(card.d);
+    fillCard(card, { type: 'video', name: file.name, soundIsMusic: !!music }, file, 1);
+    slideCard = card;
+    card.d.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+    ttSay(`Slideshow video ready (${how}).${note} Tap Prepare for Status (HD) to compress it, or save it.`);
+  });
+}
+
+// One animated clip per photo, each with its own slice of the music.
+function makeClips(photoFiles, musicUrl, sec, wantMusic, btns) {
+  return runBuild(btns, async () => {
+    const { slides, music, note } = await prepAll(photoFiles, musicUrl, sec, wantMusic);
+    if (clipBox) { clipBox.remove(); }
+    const box = document.createElement('div');
+    box.className = 'part';
+    const head = document.createElement('p');
+    head.textContent = 'Animated clips, one per photo';
+    box.append(head);
+    const list = document.createElement('div');
+    box.append(list);
+    $('items').prepend(box);
+    clipBox = box;
+    const made = [];
+    let how = 'fast mode';
+    for (let i = 0; i < slides.length; i++) {
+      ttSay(`Building clip ${i + 1} of ${slides.length}. Keep this tab open.`);
+      const m = sliceMusic(music, i * sec, sec);
+      const r = await buildVideo((c, t) => drawClip(c, slides[i], sec, t), [slides[i]], sec, sec, m, p => { $('dlbar').value = (i + p) / slides.length * 0.97; });
+      if (r.how !== 'fast mode') how = r.how;
+      const file = new File([r.blob], `clip-${i + 1}.mp4`, { type: 'video/mp4' });
+      const card = makeCard({ type: 'video' });
+      list.append(card.d);
+      fillCard(card, { type: 'video', name: file.name, soundIsMusic: !!m }, file, 1);
+      made.push(file);
+    }
+    const bar = document.createElement('div');
+    if (made.length > 1 && navigator.canShare?.({ files: made })) {
+      const sh = document.createElement('button');
+      sh.textContent = `Share all ${made.length} clips to WhatsApp`;
+      sh.onclick = () => navigator.share({ files: made }).catch(() => {});
+      bar.append(sh);
+    }
+    const sa = document.createElement('button');
+    sa.className = 'sec'; sa.textContent = `Save all ${made.length} clips`;
+    sa.onclick = async () => { for (const a of list.querySelectorAll('a[data-save]')) { a.click(); await new Promise(r => setTimeout(r, 500)); } };
+    bar.append(sa);
+    box.insertBefore(bar, list);
+    box.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    ttSay(`${made.length} animated clips ready (${how}).${note}`);
+  });
+}
+
+function slideshowBar(photoFiles, musicUrl) {
+  const d = document.createElement('div');
+  d.className = 'part';
+  d.innerHTML = '<p>Want it as an animated video, like on TikTok?</p><label for="slsec">Seconds per photo</label>' +
+    '<select id="slsec"><option>2</option><option selected>3</option><option>4</option><option>5</option></select>';
+  let chk;
+  if (musicUrl) {
+    const l = document.createElement('label');
+    l.className = 'check'; l.innerHTML = '<input id="slmusic" type="checkbox" checked> Add the original music';
+    d.append(l); chk = l.firstChild;
+  }
+  const b1 = document.createElement('button'), b2 = document.createElement('button');
+  b1.id = 'slgo'; b1.textContent = 'Make one slideshow video';
+  b2.id = 'clipgo'; b2.className = 'sec'; b2.textContent = 'Make each photo an animated clip';
+  const args = () => [photoFiles, musicUrl, Number(d.querySelector('#slsec').value), !!chk?.checked, [b1, b2]];
+  b1.onclick = () => makeSlideshow(...args());
+  b2.onclick = () => makeClips(...args());
+  d.append(b1, b2);
+  return d;
+}
+
+$('ttgo').onclick = async () => {
+  const link = $('tt').value.match(/https?:\/\/\S+/)?.[0];
+  if (!link) return ttSay('Drop a link first. TikTok, Instagram, Facebook or YouTube.', true);
+  $('ttgo').disabled = true; clearResults(); dling = true; ring('run');
+  let items;
+  try {
+    const pl = detect(link);
+    if (pl) pickPlatform(pl);
+    if (pl === 'tiktok') { wipe(); ttSay('Watermark found. Wiping…'); } else ttSay('Finding the media…');
+    items = await resolveLink(link);
+  } catch (e) {
+    ttSay("That link didn't load. Try pasting it again.\n" + e.message, true);
+    $('ttgo').disabled = false; dling = false; ring('off');
+    return;
+  }
+  $('ready').hidden = false;
+  if (items.live?.length && await showLive(items)) {
+    $('ttgo').disabled = false; dling = false; ring('done');
+    if ($('autosong').checked) autoSong(link, items);
+    return;
+  }
+  const cards = items.map(makeCard);
+  const files = new Array(items.length).fill(null);
+  let next = 0, done = 0, failed = 0;
+  const total = items.length;
+  $('dlbar').hidden = false; $('dlbar').value = 0;
+  const bump = () => ttSay(`Downloading ${Math.min(done + 1, total)} of ${total}...`);
+  bump();
+  const worker = async () => {
+    while (next < total) {
+      const i = next++;
+      cards[i].info.textContent = 'Downloading...';
+      try {
+        files[i] = await downloadItem(items[i], f => { if (total === 1) $('dlbar').value = f; });
+        fillCard(cards[i], items[i], files[i], total);
+      } catch (e) {
+        failed++; failCard(cards[i], items[i], e.message);
+      }
+      done++;
+      if (total > 1) $('dlbar').value = done / total;
+      bump();
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(DL_PARALLEL, total) }, worker));
+  $('dlbar').hidden = true;
+
+  // TikTok's own version of a slideshow (with its animated stickers, logos and effects), when the service provides one.
+  let official = false;
+  if (items.official) {
+    try {
+      ttSay("Checking for TikTok's own animated version...");
+      const f = await downloadItem({ type: 'video', url: items.official, name: 'tiktok-slideshow.mp4' }, () => {}, true);
+      const card = makeCard({ type: 'video' });
+      $('items').prepend(card.d);
+      fillCard(card, { type: 'video', name: f.name, soundIsMusic: true }, f, 1);
+      official = true;
+    } catch {}
+  }
+  let liveCount = 0;
+  if (lastRaw) { $('dbgtxt').textContent = lastRaw; $('dbg').hidden = false; }
+  const got = files.filter(Boolean);
+  if (got.length > 1) {
+    const bar = document.createElement('div');
+    if (navigator.canShare?.({ files: got })) {
+      const b = document.createElement('button');
+      b.textContent = `Share all ${got.length} to WhatsApp`;
+      b.onclick = () => navigator.share({ files: got }).catch(() => {});
+      bar.append(b);
+    }
+    const sa = document.createElement('button');
+    sa.className = 'sec'; sa.textContent = `Save all ${got.length}`;
+    sa.onclick = async () => {
+      for (const a of document.querySelectorAll('#items a[data-save]')) { a.click(); await new Promise(r => setTimeout(r, 500)); }
+    };
+    bar.append(sa);
+    $('tools').append(bar);
+  }
+  const photoFiles = files.filter((f, i) => f && items[i].type === 'photo');
+  if (photoFiles.length >= 2) $('tools').prepend(slideshowBar(photoFiles, items.music));
+  const kind = items.every(x => x.type === 'photo') ? (total > 1 ? 'photos' : 'photo') : items.every(x => x.type === 'video') ? (total > 1 ? 'videos' : 'video') : 'items';
+  if (!got.length) ttSay('Found it, but the browser blocked the downloads. Use the Open buttons below.', true);
+  else if (failed) ttSay(`${got.length} of ${total} ${kind} ready, no watermark. ${failed} could not be downloaded here, use the Open button${failed > 1 ? 's' : ''}.`);
+  else if (photoFiles.length >= 2) ttSay(`${liveCount ? `${liveCount} Live Photo clips (moving slides) found, shown at the top. ` : ''}${official ? "TikTok's own animated version is the first video below. " : ''}${got.length} photos ready, no watermark.${failed ? ` ${failed} could not be downloaded here, use the Open button${failed > 1 ? 's' : ''}.` : ''} Tap Make one slideshow video, or Make each photo an animated clip, for the animated version.`);
+  else ttSay(items.some(x => x.type === 'video') ? `Ready, no watermark. Want to use the HD feature to get a video ready for WhatsApp Status?` : `${total} ${kind} ready, no watermark.`);
+  $('ttgo').disabled = false; dling = false; ring('done');
+  if ($('autosong').checked) autoSong(link, items);
+};
+
+// ---------- Snipr extras ----------
+const detect = l => /tiktok\.com/i.test(l) ? 'tiktok' : /instagram\.com/i.test(l) ? 'instagram' : /facebook\.com|fb\.watch/i.test(l) ? 'facebook' : /youtu\.?be/i.test(l) ? 'youtube' : null;
+// In Clean mode the chips only show which site the link is from. They no longer change the compressor settings.
+function pickPlatform(p) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.p === p));
+}
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { if (mode === 'clean') pickPlatform(c.dataset.p); });
+$('tt').addEventListener('input', () => { const p = detect($('tt').value); if (p) pickPlatform(p); });
+function wipe() { const c = $('linkcard'); c.classList.remove('wipe'); void c.offsetWidth; c.classList.add('wipe'); }
+
+// Progress ring + bar with a percentage, turning into a checkmark when done
+const RC = 125.7; let ringOn = false, dling = false;
+function ringLoop() {
+  if (!ringOn) return;
+  const v = Math.min(1, Math.max(0, Number(busy ? $('bar').value : $('dlbar').value) || 0)), pc = Math.round(v * 100);
+  $('rp').style.strokeDashoffset = RC * (1 - v); $('pfill').style.width = pc + '%';
+  $('ppct').textContent = pc + '%'; $('pct').textContent = pc + '%';
+  requestAnimationFrame(ringLoop);
+}
+function ring(state) {
+  $('prow').hidden = state === 'off';
+  $('ringbox').classList.toggle('done', state === 'done');
+  ringOn = state === 'run';
+  if (ringOn) ringLoop();
+  if (state === 'done') {
+    $('rp').style.strokeDashoffset = 0; $('pfill').style.width = '100%'; $('ppct').textContent = '100%';
+    navigator.vibrate?.(30);
+    setTimeout(() => { if (!busy && !dling) ring('off'); }, 2500);
+  }
+}
+
+let prevURL;
+function previewFile(file) {
+  if (prevURL) URL.revokeObjectURL(prevURL);
+  prevURL = URL.createObjectURL(file);
+  const mb = file.size / 1048576;
+  $('hero').innerHTML = `${mb.toFixed(mb < 10 ? 1 : 0)} MB <i>→ lighter</i>`;
+  $('s-old').textContent = mb.toFixed(mb < 10 ? 1 : 0) + ' MB'; $('s-new').textContent = '—'; $('s-pct').textContent = '—'; $('s-res').textContent = '…';
+  const v = Object.assign(document.createElement('video'), { src: prevURL, muted: true, playsInline: true, preload: 'metadata' });
+  v.onloadedmetadata = () => { v.currentTime = Math.min(1, (v.duration || 2) / 2); $('s-res').textContent = `${v.videoWidth}×${v.videoHeight}`; };
+  $('cmp').replaceChildren(v);
+  $('cmpwrap').classList.add('solo'); $('stats').hidden = false;
+}
+$('file').addEventListener('change', () => { const f = $('file').files[0]; if (f) picked = f; if (f && !busy) previewFile(f); $('dropname').textContent = picked ? picked.name : 'Drop a video'; });
+
+// Size strip, hero stat and the before/after slider
+function showStats(file, oldMB, newMB) {
+  $('cmpwrap').classList.remove('solo');
+  const pct = Math.max(0, Math.round((1 - newMB / oldMB) * 100));
+  const f1 = n => n.toFixed(n < 10 ? 1 : 0);
+  $('hero').innerHTML = `${f1(oldMB)} MB <i>→</i> <b>${f1(newMB)} MB</b>`;
+  $('s-old').textContent = f1(oldMB) + ' MB'; $('s-new').textContent = f1(newMB) + ' MB'; $('s-pct').textContent = pct + '%'; $('s-res').textContent = '…';
+  const mk = blob => {
+    const u = URL.createObjectURL(blob); partURLs.push(u);
+    const v = Object.assign(document.createElement('video'), { src: u, muted: true, playsInline: true, preload: 'metadata' });
+    v.onloadedmetadata = () => { v.currentTime = Math.min(1, (v.duration || 2) / 2); if (blob !== file) $('s-res').textContent = `${v.videoWidth}×${v.videoHeight}`; };
+    return v;
+  };
+  $('cmp').replaceChildren(mk(file), mk(partFiles[0]));
+  $('cmpwrap').style.setProperty('--p', '50%'); $('sl').value = 50;
+  $('stats').hidden = false;
+  $('stats').scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+}
+$('sl').addEventListener('input', () => $('cmpwrap').style.setProperty('--p', $('sl').value + '%'));
+
+// Reads a clip's length and whether it has sound, from ffmpeg's own report
+async function probeClip(f, name) {
+  const lines = [], h = ({ message }) => lines.push(message);
+  f.on('log', h);
+  try { await f.exec(['-i', name]); } catch {}
+  f.off('log', h);
+  const t = lines.join('\n'), m = t.match(/Duration:\s*(\d+):(\d+):([\d.]+)/);
+  return { audio: /Stream #.*Audio/.test(t), dur: m ? (+m[1] * 3600 + +m[2] * 60 + +m[3]) : 0 };
+}
+
+// Join Live Photos into one 9:16 video, keeping each clip's sound
+let comboCard = null;
+async function combineLive(files, tag) {
+  if (busy) return;
+  cancelled = false; setBusy(true);
+  let lock, ok = false;
+  try { lock = await navigator.wakeLock?.request('screen'); } catch {}
+  try {
+    const f = await load();
+    say(`Joining ${files.length} Live Photos…`);
+    const args = ['-y']; let fc = ''; const info = [];
+    for (let i = 0; i < files.length; i++) {
+      await f.writeFile(`c${i}`, new Uint8Array(await files[i].arrayBuffer()));
+      args.push('-i', `c${i}`);
+      info.push(await probeClip(f, `c${i}`));
+    }
+    const anyAudio = info.some(x => x.audio);
+    for (let i = 0; i < files.length; i++) {
+      fc += `[${i}:v]scale=720:1280:force_original_aspect_ratio=decrease,pad=720:1280:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p[v${i}];`;
+      // Keep each clip's own sound; a clip with none gets matching silence so the pieces stay in sync.
+      if (anyAudio) fc += info[i].audio
+        ? `[${i}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo[a${i}];`
+        : `anullsrc=r=44100:cl=stereo,atrim=duration=${info[i].dur || 3}[a${i}];`;
+    }
+    fc += files.map((_, i) => `[v${i}]` + (anyAudio ? `[a${i}]` : '')).join('') + `concat=n=${files.length}:v=1:a=${anyAudio ? 1 : 0}[v]` + (anyAudio ? '[a]' : '');
+    const onP = ({ progress }) => { $('bar').value = Math.min(1, Math.max(0, progress)); };
+    f.on('progress', onP);
+    const code = await f.exec([...args, '-filter_complex', fc, '-map', '[v]', ...(anyAudio ? ['-map', '[a]', '-c:a', 'aac', '-b:a', '128k'] : []), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-movflags', '+faststart', 'live-combined.mp4']);
+    f.off('progress', onP);
+    if (code !== 0) throw new Error('join failed');
+    const joined = new File([await f.readFile('live-combined.mp4')], `live-photos-${tag || 'combined'}.mp4`, { type: 'video/mp4' });
+    comboCard?.d.remove();
+    const card = makeCard({ type: 'video' });
+    $('items').prepend(card.d);
+    fillCard(card, { type: 'video', name: joined.name, soundIsMusic: tag === 'with-music' }, joined, 1);
+    comboCard = card;
+    card.d.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+    say('Joined into one video. Nice.'); ok = true;
+  } catch (e) {
+    say(cancelled ? 'Cancelled.' : "Couldn't join those. Try again, or with fewer Live Photos.", true);
+  } finally {
+    killFF(); setBusy(false); if (ok) ring('done'); lock?.release?.();
+  }
+}
+
+// ---------- Sound for Live Photo clips ----------
+// The Live Photo clips a service returns are usually silent: the sound of the post is its song. So each clip that has no
+// real sound gets its own slice of the song (clip 1 the first seconds, clip 2 the next, and so on), which also keeps the
+// joined video playing the song without a break. Clips that already have sound are left alone.
+async function probeLoud(f, name) {
+  const lines = [], h = ({ message }) => lines.push(message);
+  f.on('log', h);
+  try { await f.exec(['-i', name, '-vn', '-af', 'volumedetect', '-f', 'null', '-']); } catch {}
+  f.off('log', h);
+  const m = lines.join('\n').match(/mean_volume:\s*(-?[\d.]+|-inf)/);
+  return m && m[1] !== '-inf' ? Number(m[1]) : -Infinity;
+}
+
+async function giveSound(files, musicUrl, report) {
+  let bytes;
+  try {
+    const res = await fetch(musicUrl);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    bytes = new Uint8Array(await res.arrayBuffer());
+    if (bytes.length < 2048) throw new Error('empty file');
+  } catch (e) {
+    report.push('song: could not be fetched (' + (e.message || e) + ')');
+    return { files, added: 0, note: " The post's song could not be fetched, so the clips have no sound." };
+  }
+  cancelled = false;
+  const out = files.slice();
+  let added = 0, failed = 0, offset = 0;
+  try {
+    const f = await load();
+    await f.writeFile('music', bytes);
+    const md = (await probeClip(f, 'music')).dur;
+    report.push(`song: ${bytes.length} bytes, ${md ? md.toFixed(1) + ' s' : 'length unknown'}`);
+    for (let i = 0; i < files.length; i++) {
+      $('dlbar').value = i / files.length;
+      const nm = `c${i}`, o = `o${i}.mp4`;
+      await f.writeFile(nm, new Uint8Array(await files[i].arrayBuffer()));
+      const pr = await probeClip(f, nm);
+      const dur = pr.dur || await duration(files[i]).catch(() => 0) || 3;
+      const sound = pr.audio ? (await probeLoud(f, nm)) > -50 : false;
+      report.push(`clip ${i + 1}: ${dur.toFixed(1)} s, ${pr.audio ? (sound ? 'has sound' : 'audio track but silent') : 'no audio track'}`);
+      if (!sound) {
+        const start = md > 0 ? offset % md : offset;
+        const code = await f.exec([
+          '-y', '-i', nm, '-stream_loop', '-1', '-ss', String(start), '-i', 'music',
+          '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k',
+          '-t', String(dur), '-movflags', '+faststart', o,
+        ]);
+        if (code === 0) {
+          out[i] = new File([await f.readFile(o)], files[i].name, { type: 'video/mp4' });
+          added++;
+        } else { failed++; report.push(`clip ${i + 1}: adding the song failed`); }
+        try { await f.deleteFile(o); } catch {}
+      }
+      try { await f.deleteFile(nm); } catch {}
+      offset += dur;
+    }
+    $('dlbar').value = 1;
+  } catch (e) {
+    report.push('sound step stopped: ' + (e.message || e));
+    failed = failed || 1;
+  } finally { killFF(); }
+  const note = added ? ` The post's song was added to ${added} clip${added > 1 ? 's' : ''}.` : failed ? ' The song could not be added, so the clips have no sound.' : '';
+  return { files: out, added, note };
+}
+
+// ---------- Live Photo posts: check for them first, skip the still photos ----------
+function openViewer(url, name) {
+  $('vv').src = url; $('vdl').href = url; $('vdl').download = name;
+  $('viewer').hidden = false; $('vv').play().catch(() => {});
+}
+$('vclose').onclick = () => { $('vv').pause(); $('vv').removeAttribute('src'); $('vv').load(); $('viewer').hidden = true; };
+
+async function showLive(items) {
+  const urls = items.live, total = urls.length, got = new Array(total).fill(null);
+  ttSay(`Live Photo post found. Getting ${total} clip${total > 1 ? 's' : ''}…`);
+  $('dlbar').hidden = false; $('dlbar').value = 0;
+  let next = 0, done = 0;
+  const worker = async () => {
+    while (next < total) {
+      const i = next++;
+      try { got[i] = await downloadItem({ type: 'video', url: urls[i], name: `live-photo-${i + 1}.mp4` }, f => { $('dlbar').value = (done + f) / total; }, true); } catch {}
+      done++; $('dlbar').value = done / total;
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(DL_PARALLEL, total) }, worker));
+  $('dlbar').hidden = true;
+  const plain = got.filter(Boolean).map((f, k) => new File([f], `live-photo-${k + 1}.mp4`, { type: f.type || 'video/mp4' }));
+  if (!plain.length) return 0;           // nothing usable: fall back to the photos
+  const soundReport = [];
+  let soundNote = '', withSong = null;
+  if (items.music) {
+    ttSay("Adding the post's song to the clips…");
+    $('dlbar').hidden = false; $('dlbar').value = 0;
+    const r = await giveSound(plain, items.music, soundReport);
+    if (r.added) withSong = r.files;
+    soundNote = r.note;
+    $('dlbar').hidden = true;
+  } else {
+    soundReport.push('song: this post came without one');
+    soundNote = ' No song came with this post, so the clips keep only their own sound.';
+  }
+  // Two versions of every clip when a song was added: with the song, and exactly as they came (without music).
+  const noMusic = withSong ? plain.map((f, k) => new File([f], `live-photo-${k + 1}-no-music.mp4`, { type: f.type || 'video/mp4' })) : plain;
+  let musicOn = !!withSong;
+  const cur = () => (musicOn ? withSong : noMusic);
+  const urlOf = new Map();
+  const urlFor = f => { let u = urlOf.get(f); if (!u) { u = URL.createObjectURL(f); urlOf.set(f, u); resultURLs.push(u); } return u; };
+
+  const head = document.createElement('div'); head.className = 'lhead';
+  head.innerHTML = `<b>Live Photos</b><small>${plain.length} clip${plain.length > 1 ? 's' : ''}</small>`;
+  const list = document.createElement('div');
+  const rows = plain.map((_, k) => {
+    const r = document.createElement('div'); r.className = 'lrow';
+    r.innerHTML = `<button class="thumb" type="button" aria-label="Preview Live Photo ${k + 1}"><video muted playsinline preload="metadata"></video><svg class="ic"><use href="#i-play"/></svg></button>` +
+      `<div class="meta"><b>Live Photo ${k + 1}</b><small></small></div>` +
+      `<a class="dlb" aria-label="Download Live Photo ${k + 1}"><svg class="ic"><use href="#i-download"/></svg></a>`;
+    const v = r.querySelector('video'); v.src = urlFor(noMusic[k]); v.onloadedmetadata = () => { v.currentTime = 0.1; };
+    const a = r.querySelector('a'); a.dataset.save = '1';
+    r.querySelector('.thumb').onclick = () => openViewer(urlFor(cur()[k]), cur()[k].name);
+    list.append(r);
+    return { a, small: r.querySelector('small') };
+  });
+  const segBtns = [];
+  const refresh = () => {
+    rows.forEach((r, k) => {
+      const f = cur()[k];
+      r.a.href = urlFor(f); r.a.download = f.name;
+      r.small.textContent = `${(f.size / 1048576).toFixed(1)} MB · tap to preview`;
+    });
+    segBtns.forEach((b, i) => b.classList.toggle('on', (i === 0) === musicOn));
+  };
+  if (withSong) {
+    const seg = document.createElement('div'); seg.className = 'seg';
+    ['With music', 'Without music'].forEach((label, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'segb'; b.textContent = label;
+      b.onclick = () => { musicOn = i === 0; refresh(); };
+      segBtns.push(b); seg.append(b);
+    });
+    $('items').append(head, seg, list);
+  } else $('items').append(head, list);
+  refresh();
+  if (plain.length > 1) {
+    const bar = document.createElement('div'); bar.className = 'lbar';
+    const all = document.createElement('button');
+    all.innerHTML = '<svg class="ic"><use href="#i-download"/></svg>Download all';
+    all.onclick = async () => { for (const a of list.querySelectorAll('a[data-save]')) { a.click(); await new Promise(r => setTimeout(r, 500)); } };
+    const cb = document.createElement('button'); cb.className = 'sec';
+    cb.innerHTML = '<svg class="ic"><use href="#i-layers"/></svg>Combine into one video';
+    cb.onclick = () => combineLive(cur(), withSong ? (musicOn ? 'with-music' : 'no-music') : '');
+    bar.append(all, cb); $('tools').append(bar);
+  }
+  $('dbgtxt').textContent = 'SOUND STEP\n' + soundReport.join('\n') + (lastRaw ? '\n\nSERVICE ANSWER\n' + lastRaw : '');
+  $('dbg').hidden = false;
+  ttSay(`${plain.length} Live Photo clip${plain.length > 1 ? 's' : ''} ready${plain.length < total ? ` (${total - plain.length} could not be fetched)` : ''}.${soundNote}${withSong ? ' Use the With music / Without music switch to choose which version you download.' : ''} Tap one to preview.`);
+  navigator.vibrate?.(30);
+  return plain.length;
+}
+
+// ---------- Modes ----------
+// Clean a link: fetch media without the watermark. Its videos can be sent on to the compressor.
+// Status compressor: stands on its own. Nothing in it leads back into Clean a link.
+let mode = 'clean';
+function setMode(m) {
+  mode = m;
+  const clean = m === 'clean', song = m === 'song', link = clean || song;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === m));
+  $('mClean').hidden = !clean; $('mSong').hidden = !song; $('mCompress').hidden = link;
+  $('sset').hidden = !link;
+  $('ttgo').hidden = !clean; $('sgo').hidden = !song; $('go').hidden = link;
+  $('tagline').textContent = clean ? 'Paste a link. Get it clean. Find the song.' : song ? 'Find the song. Save the MP3 or MP4.' : 'WhatsApp Status compressor.';
+  document.querySelectorAll('.chip').forEach(c => { c.hidden = (c.dataset.p === 'whatsapp') === link; });
+  pickPlatform(clean ? detect($('tt').value) : song ? detect($('st').value) : 'whatsapp');
+  try { localStorage.setItem('sc_mode', m); } catch {}
+  try { history.replaceState(null, '', location.pathname + '#' + m); } catch {}
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  if (b.dataset.t === mode) return;
+  if (busy || dling || slideBusy || songBusy || mp3ing) return say('Wait for the current job to finish, or cancel it, then switch.', true);
+  setMode(b.dataset.t);
+  say(''); ring('off');
+});
+
+// Clean -> compressor: opens the compressor with this video loaded and starts it.
+function sendToCompressor(file) {
+  if (busy || slideBusy || dling) return say('Wait for the current job to finish first.', true);
+  setMode('compress');
+  picked = file;
+  $('dropname').textContent = file.name;
+  compress(file);
+}
+
+// ---------- Song finder ----------
+// Finds the name of the song behind a link, a video or an audio file, and gives you the sound as MP3.
+// 1) TikTok shows the sound's name on the post. It is used when it is a real song (not "original sound").
+// 2) Otherwise the sound is recognised by listening to it, through AudD (needs your own token, see Song recognition).
+// 3) Once the name is known, Apple's free iTunes search adds the cover and a 30-second official preview.
+const AUDD_API = 'https://api.audd.io/';
+const ITUNES_API = 'https://itunes.apple.com/search';
+const SAMPLE_MAX_MB = 8;
+let songRun = 0, currentSong = null, songBusy = false, mp3ing = false;
+
+const loadAudd = () => { try { return localStorage.getItem('sc_audd') || ''; } catch { return ''; } };
+$('audd').value = loadAudd();
+$('audd').addEventListener('change', () => { try { localStorage.setItem('sc_audd', $('audd').value.trim()); } catch {} });
+// The relay is a small private server that holds the token, so everyone gets recognition. Its address is not secret:
+// it comes from config.json, or from the developer-mode box on this phone.
+let cfgRelay = '';
+const cfgReady = fetch('config.json', { cache: 'no-store' }).then(r => r.json()).then(j => { cfgRelay = String(j.songRelay || '').trim(); }).catch(() => {});
+const getRelay = async () => { await cfgReady; let d = ''; try { d = localStorage.getItem('sc_relay') || ''; } catch {} return (d || cfgRelay).trim(); };
+try { $('relay').value = localStorage.getItem('sc_relay') || ''; } catch {}
+$('relay').addEventListener('change', () => { try { localStorage.setItem('sc_relay', $('relay').value.trim()); } catch {} });
+
+const safeName = x => String(x || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
+const songFileName = (info, fallback) => (info && info.title) ? safeName(info.artist ? `${info.artist} - ${info.title}` : info.title) : safeName(fallback) || 'audio';
+function saveBlobAs(blob, name) {
+  const u = URL.createObjectURL(blob);
+  setTimeout(() => URL.revokeObjectURL(u), 180000);
+  const a = document.createElement('a'); a.href = u; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+}
+const audioExt = b => /mp4|m4a|aac/i.test(b.type || '') ? 'm4a' : /ogg|opus/i.test(b.type || '') ? 'ogg' : /wav/i.test(b.type || '') ? 'wav' : 'mp3';
+
+async function fetchAudioBlob(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('the sound could not be downloaded');
+  const len = Number(res.headers.get('content-length')) || 0;
+  if (len > 120 * 1048576) throw new Error('the sound file is too big');
+  const b = await res.blob();
+  let type = (res.headers.get('content-type') || b.type || '').split(';')[0].trim().toLowerCase();
+  if (!type.startsWith('audio/')) type = /\.m4a(\?|$)/i.test(url) ? 'audio/mp4' : 'audio/mpeg';
+  return new Blob([b], { type });
+}
+
+// Audio-only copy of a link through a Cobalt server (MP3).
+async function cobaltAudio(server, key, link) {
+  const headers = { Accept: 'application/json', 'Content-Type': 'application/json' };
+  if (key) headers.Authorization = 'Api-Key ' + key;
+  const r = await fetch(server, { method: 'POST', headers, body: JSON.stringify({ url: link, downloadMode: 'audio', audioFormat: 'mp3', audioBitrate: '128', filenameStyle: 'basic' }) });
+  let j;
+  try { j = await r.json(); } catch { throw new Error('the server gave an unreadable reply'); }
+  if (j.status === 'error') {
+    const code = String(j.error?.code || j.error || '');
+    const hit = COBALT_ERRORS.find(([k]) => code.endsWith(k));
+    if (hit) throw new LinkError(hit[1]);
+    if (/auth|jwt|api[_.]?key/i.test(code)) throw new Error('the server needs an API key');
+    throw new Error(code.replace(/^error\.api\./, '') || 'the server could not fetch it');
+  }
+  if (j.status === 'tunnel' || j.status === 'redirect') return absURL(j.url, server);
+  if (j.status === 'picker' && j.audio) return absURL(j.audio, server);
+  throw new Error('the server gave a reply this app cannot use');
+}
+async function resolveAudio(link) {
+  const s = loadSrv();
+  const mine = (s.url || '').replace(/\/?$/, '/');
+  const servers = [...new Set([isRapid(s.url) ? '' : s.url, ...COBALT_DEFAULTS].filter(Boolean).map(u => u.replace(/\/?$/, '/')))];
+  let lastErr = null;
+  for (const srv of servers) {
+    try { return await cobaltAudio(srv, srv === mine ? s.key : '', link); }
+    catch (e) { if (e instanceof LinkError) throw e; if (!lastErr || lastErr instanceof TypeError) lastErr = e; }
+  }
+  if (lastErr instanceof TypeError || !lastErr) throw new Error('Could not reach a download server for the audio. Add one under Download server (advanced).');
+  throw new Error(`The download server said: ${lastErr.message}.`);
+}
+
+// Audio from a video or audio file as MP3 (standard converter). Optional start and length make a short sample.
+async function ffmpegMp3(file, o = {}) {
+  if (busy || slideBusy || muting || mp3ing) throw new Error('Wait for the current job to finish first.');
+  mp3ing = true; cancelled = false;
+  try {
+    const f = await load();
+    await f.writeFile('in', new Uint8Array(await file.arrayBuffer()));
+    const meta = [];
+    if (o.title) meta.push('-metadata', 'title=' + o.title);
+    if (o.artist) meta.push('-metadata', 'artist=' + o.artist);
+    const head = ['-y', ...(o.start ? ['-ss', String(o.start)] : []), '-i', 'in', ...(o.dur ? ['-t', String(o.dur)] : []), '-vn', '-map', '0:a:0'];
+    let code = await f.exec([...head, '-c:a', 'libmp3lame', ...(o.dur ? ['-b:a', '96k', '-ac', '1'] : ['-q:a', '2']), ...meta, 'out.mp3']);
+    if (code === 0) return new Blob([await f.readFile('out.mp3')], { type: 'audio/mpeg' });
+    // The converter may lack the MP3 encoder: copy the sound as it is instead (usually M4A).
+    code = await f.exec([...head, '-c:a', 'copy', 'out.m4a']);
+    if (code !== 0) throw new Error('this file has no sound track');
+    return new Blob([await f.readFile('out.m4a')], { type: 'audio/mp4' });
+  } finally { killFF(); mp3ing = false; }
+}
+
+// ---- recognition ----
+function makeSample(blob) {
+  if (blob.size <= 3 * 1048576) return blob;
+  if (/mpeg|mp3/i.test(blob.type)) { const a = Math.floor(blob.size * 0.1); return blob.slice(a, a + 800000, 'audio/mpeg'); }
+  if (blob.size <= SAMPLE_MAX_MB * 1048576) return blob;
+  throw new Error('the audio is too long to check');
+}
+async function auddLookup(blob, token, relay) {
+  const fd = new FormData();
+  if (!relay) { fd.append('api_token', token); fd.append('return', 'apple_music,spotify'); } // through the relay the token is added there
+  fd.append('file', blob, 'sample.' + audioExt(blob));
+  const r = await fetch(relay || AUDD_API, { method: 'POST', body: fd });
+  const j = await r.json();
+  if (j.status === 'error') throw new Error(j.error?.error_message || 'AudD refused the request');
+  const x = j.result;
+  if (!x) return null;
+  const art = x.apple_music?.artwork?.url;
+  return {
+    title: x.title, artist: x.artist, album: x.album || '',
+    cover: art ? art.replace('{w}', '300').replace('{h}', '300') : (x.spotify?.album?.images?.[0]?.url || ''),
+    preview: x.apple_music?.previews?.[0]?.url || '', storeUrl: x.apple_music?.url || x.song_link || '',
+  };
+}
+async function itunesLookup(title, artist) {
+  const r = await fetch(`${ITUNES_API}?media=music&entity=song&limit=5&term=${encodeURIComponent(`${artist || ''} ${title}`.trim())}`);
+  const j = await r.json();
+  const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const t = norm(title);
+  const hit = (j.results || []).find(x => { const n = norm(x.trackName); return n && (n === t || n.includes(t) || t.includes(n)); });
+  if (!hit) return null;
+  return { cover: (hit.artworkUrl100 || '').replace('100x100', '300x300'), preview: hit.previewUrl || '', storeUrl: hit.trackViewUrl || '', album: hit.collectionName || '', title: hit.trackName, artist: hit.artistName };
+}
+
+// Everything the song step knows about where the sound can come from.
+function makeCtx({ link, items, file, showVideo }) {
+  const ctx = { link, items, file, showVideo, label: items?.song || null, audio: null };
+  ctx.getAudio = async () => {
+    if (ctx.audio) return ctx.audio;
+    let b;
+    if (file) b = /^audio\//i.test(file.type) ? file : await ffmpegMp3(file, { title: ctx.title, artist: ctx.artist });
+    else if (items?.song?.url) b = await fetchAudioBlob(items.song.url);
+    else b = await fetchAudioBlob(await resolveAudio(link));
+    return ctx.audio = b;
+  };
+  ctx.getSample = async () => {
+    if (file) {
+      if (file.size <= SAMPLE_MAX_MB * 1048576 && /^audio\//i.test(file.type)) return file;
+      return ffmpegMp3(file, { dur: 20 });
+    }
+    return makeSample(await ctx.getAudio());
+  };
+  ctx.getVideo = async () => {
+    const list = items || await resolveLink(link);
+    const v = list.find(x => x.type === 'video');
+    if (!v) throw new Error('there is no video at that link');
+    return downloadItem(v, () => {});
+  };
+  return ctx;
+}
+
+async function findSong(ctx, status) {
+  const info = { how: '' };
+  const l = ctx.label;
+  if (l?.title && !l.original && !/^original (sound|audio)/i.test(l.title)) {
+    Object.assign(info, { title: l.title, artist: l.author, cover: l.cover, how: 'label' });
+  }
+  const token = loadAudd().trim(), relay = await getRelay();
+  if (!info.title) {
+    if (relay || token) {
+      try {
+        status('Listening to the sound…');
+        const r = await auddLookup(await ctx.getSample(), token, relay);
+        if (r) Object.assign(info, r, { how: 'sound' }); else info.noMatch = true;
+      } catch (e) { info.error = e?.message || 'the lookup failed'; }
+    } else info.needToken = true;
+  }
+  if (info.title) {
+    try {
+      status('Looking for the official track…');
+      const m = await itunesLookup(info.title, info.artist);
+      if (m) for (const k of ['cover', 'preview', 'storeUrl', 'album']) if (!info[k] && m[k]) info[k] = m[k];
+    } catch {}
+  }
+  ctx.title = info.title; ctx.artist = info.artist;
+  return info;
+}
+
+// ---- the song card ----
+const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+function songWorking(box, text) {
+  const d = mk('div', 'part songcard');
+  d.append(mk('p', '', text));
+  box.replaceChildren(d);
+}
+function renderSong(box, info, ctx) {
+  const d = mk('div', 'part songcard');
+  const top = mk('div', 'sc-top');
+  const cover = mk('div', 'cover');
+  if (info.cover) cover.style.backgroundImage = `url("${info.cover}")`;
+  else cover.innerHTML = '<svg class="ic"><use href="#i-music"/></svg>';
+  const meta = mk('div', 'sc-meta');
+  if (info.title) {
+    meta.append(mk('b', '', info.title), mk('small', '', [info.artist, info.album].filter(Boolean).join(' · ')));
+    meta.append(mk('div', 'sc-how', info.how === 'sound' ? 'Recognised by listening to the sound' : "From the sound label on the post"));
+  } else {
+    meta.append(mk('b', '', 'Song not found'));
+    const l = ctx.label;
+    if (l?.title) meta.append(mk('small', '', l.original ? `Sound: ${l.title}` : l.title));
+  }
+  top.append(cover, meta); d.append(top);
+
+  if (!info.title) {
+    let why = "No song name came with this one.";
+    if (info.error) why = `Could not check it: ${info.error}.`;
+    else if (info.noMatch) why = "AudD could not recognise a song in this sound. It may be speech, or a song it does not know.";
+    else if (info.needToken) why = "No song name came with this one. You can still save the audio.";
+    d.append(mk('p', 'sc-note', why));
+  }
+
+  // Downloads: the sound as MP3, and (Song finder tab) the video as MP4.
+  const act = mk('div', 'sc-act' + (ctx.showVideo ? '' : ' one'));
+  const mp3 = mk('button', '', 'Save song (MP3)');
+  mp3.type = 'button';
+  let mp3File = null;
+  mp3.onclick = async () => {
+    if (mp3File) return saveBlobAs(mp3File, mp3File.fname);
+    const label = mp3.textContent; mp3.disabled = true; mp3.textContent = 'Getting the audio…';
+    try {
+      const b = await ctx.getAudio();
+      const ext = audioExt(b);
+      b.fname = `${songFileName(info, ctx.file?.name?.replace(/\.[^.]+$/, '') || 'audio')}.${ext}`;
+      mp3File = b; saveBlobAs(b, b.fname);
+      mp3.textContent = ext === 'mp3' ? 'Saved. Tap to save again' : `Saved as ${ext.toUpperCase()}. Tap to save again`;
+    } catch (e) { mp3.textContent = label; (ctx.showVideo ? $('smsg') : $('ttmsg')).textContent = `Could not get the audio: ${e.message}`; }
+    finally { mp3.disabled = false; }
+  };
+  act.append(mp3);
+  if (ctx.showVideo && ctx.link) {
+    const mp4 = mk('button', 'sec', 'Save video (MP4)');
+    mp4.type = 'button';
+    let vf = null;
+    mp4.onclick = async () => {
+      if (vf) return saveBlobAs(vf, vf.name);
+      const label = mp4.textContent; mp4.disabled = true; mp4.textContent = 'Getting the video…';
+      try { vf = await ctx.getVideo(); saveBlobAs(vf, vf.name); mp4.textContent = 'Saved. Tap to save again'; }
+      catch (e) { mp4.textContent = label; $('smsg').textContent = `Could not get the video: ${e.message === 'too big' ? 'it is too big to hold in the browser' : e.message}`; }
+      finally { mp4.disabled = false; }
+    };
+    act.append(mp4);
+  }
+  d.append(act);
+
+  if (info.title) {
+    if (info.preview) { const a = mk('audio'); a.controls = true; a.preload = 'none'; a.src = info.preview; d.append(a, mk('p', 'sc-note', '30-second official preview.')); }
+    const q = encodeURIComponent(`${info.artist || ''} ${info.title}`.trim());
+    const links = mk('div', 'sc-links');
+    const add = (t, h) => { const a = mk('a', 'go alt', t); a.href = h; a.target = '_blank'; a.rel = 'noopener'; links.append(a); };
+    if (info.storeUrl) add('Open the track', info.storeUrl);
+    add('Spotify', `https://open.spotify.com/search/${q}`);
+    add('YouTube Music', `https://music.youtube.com/search?q=${q}`);
+    d.append(links);
+  }
+  box.replaceChildren(d);
+}
+
+// Clean a link: after the media is ready, look for the song in the background.
+async function autoSong(link, items) {
+  const run = ++songRun, box = $('songbox');
+  songWorking(box, 'Looking for the song…');
+  try {
+    const ctx = makeCtx({ link, items });
+    const info = await findSong(ctx, t => { if (run === songRun) songWorking(box, t); });
+    if (run !== songRun) return;
+    currentSong = info.title ? info : null;
+    renderSong(box, info, ctx);
+  } catch (e) {
+    if (run === songRun) songWorking(box, 'Could not look for the song.');
+  }
+}
+
+// One video's sound as MP3 (the "Save as MP3" button on a video card).
+async function saveVideoAsMp3(file, btn) {
+  if (busy || slideBusy || dling || muting || mp3ing) return ttSay('Wait for the current job to finish first.', true);
+  const label = btn.textContent; btn.disabled = true; btn.textContent = 'Making the MP3…';
+  try {
+    const b = await ffmpegMp3(file, currentSong ? { title: currentSong.title, artist: currentSong.artist } : {});
+    const ext = audioExt(b);
+    const name = `${songFileName(currentSong, file.name.replace(/\.[^.]+$/, ''))}.${ext}`;
+    saveBlobAs(b, name);
+    btn.onclick = () => saveBlobAs(b, name);
+    btn.textContent = 'Saved. Tap to save again';
+    ttSay(`${name} saved (${(b.size / 1048576).toFixed(1)} MB). If nothing downloaded, tap the button again.`);
+  } catch (e) {
+    btn.textContent = label;
+    ttSay(`Could not make the MP3: ${e.message}`, true);
+  } finally { btn.disabled = false; }
+}
+
+// ---- the Find song tab ----
+const sSay = (t, err) => { $('smsg').textContent = t; $('smsg').className = err ? 'err' : ''; say(String(t).split('\n')[0], err); };
+if (!navigator.clipboard?.readText) $('spaste').hidden = true;
+$('spaste').onclick = async () => {
+  try {
+    const l = (await navigator.clipboard.readText()).match(/https?:\/\/\S+/)?.[0];
+    if (!l) return sSay('No link found on the clipboard.', true);
+    $('st').value = l; $('sfile').value = ''; $('sname').textContent = 'Or pick a video or audio file';
+    pickPlatform(detect(l)); sSay('Link pasted. Tap Find the song.');
+  } catch { sSay('Could not read the clipboard. Press and hold in the box and paste instead.', true); }
+};
+$('st').addEventListener('input', () => { pickPlatform(detect($('st').value)); if ($('st').value) { $('sfile').value = ''; $('sname').textContent = 'Or pick a video or audio file'; } });
+$('sfile').addEventListener('change', () => {
+  const f = $('sfile').files[0];
+  if (f) { $('sname').textContent = f.name; $('st').value = ''; sSay('File chosen. Tap Find the song.'); }
+});
+$('sgo').onclick = async () => {
+  if (busy || slideBusy || dling || songBusy || muting || mp3ing) return sSay('Wait for the current job to finish first.', true);
+  const link = $('st').value.match(/https?:\/\/\S+/)?.[0];
+  const file = !link ? $('sfile').files[0] : null;
+  if (!link && !file) return sSay('Paste a link, or pick a video or audio file first.', true);
+  songBusy = true; $('sgo').disabled = true; $('sOut').innerHTML = '';
+  const run = ++songRun;
+  try {
+    let items = null;
+    if (link && isTikTok(link)) {
+      sSay('Finding the post…');
+      try { items = await resolveLink(link); } catch (e) { /* the sound can still be fetched below */ }
+    }
+    const ctx = makeCtx({ link, items, file, showVideo: !!link });
+    const info = await findSong(ctx, t => sSay(t));
+    if (run !== songRun) return;
+    renderSong($('sOut'), info, ctx);
+    sSay(info.title ? `Found: ${info.title}${info.artist ? ' by ' + info.artist : ''}.` : 'No song name found. You can still save the audio.');
+  } catch (e) {
+    sSay(`That did not work. ${e.message}`, true);
+  } finally { songBusy = false; $('sgo').disabled = false; }
+};
+
+// Where to start: a shared link opens Clean, a #compress or #clean address opens that mode, otherwise the last one used.
+(() => {
+  let m = 'clean';
+  const h = (location.hash || '').replace('#', '');
+  let saved; try { saved = localStorage.getItem('sc_mode'); } catch {}
+  if ($('tt').value) m = 'clean';
+  else if (h === 'compress' || h === 'clean' || h === 'song') m = h;
+  else if (saved === 'compress' || saved === 'song') m = saved;
+  setMode(m);
+})();
+</script>
+</body>
+</html>
